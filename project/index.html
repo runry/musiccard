@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f0e8">
+    <title>墨·隙 — 时间胶囊音乐明信片</title>
+    <meta name="description" content="给未来的自己，寄一张会唱歌的明信片。基于中医五行五音理论的AI音乐明信片生成器。">
+    
+    <!-- 预连接字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <!-- CSS 样式 -->
+    <link rel="stylesheet" href="css/main.css?v=8">
+    <link rel="stylesheet" href="css/themes.css?v=8">
+    <link rel="stylesheet" href="css/animations.css?v=8">
+    <link rel="stylesheet" href="css/responsive.css?v=8">
+</head>
+<body data-stage="hero" data-mood="calm">
+
+    <!-- 宣纸纹理层 -->
+    <div class="paper-texture" aria-hidden="true"></div>
+    
+    <!-- 情绪浸染层 -->
+    <div class="mood-bleed" aria-hidden="true"></div>
+    
+    <!-- 墨滴转场层 -->
+    <div class="ink-transition" aria-hidden="true">
+        <div class="ink-drop ink-drop-1"></div>
+        <div class="ink-drop ink-drop-2"></div>
+        <div class="ink-drop ink-drop-3"></div>
+    </div>
+    
+    <!-- 光标光晕 -->
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+    
+    <!-- 粒子画布（Hero 背景） -->
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+
+    <!-- ========== Stage 1: Hero 封面 ========== -->
+    <section class="stage stage-hero" data-stage="hero">
+        <div class="hero-inner">
+            <div class="hero-ambient-text" aria-hidden="true">
+                <span>墨</span><span>·</span><span>隙</span>
+            </div>
+            
+            <h1 class="hero-title">
+                <span class="hero-title-line">给未来的自己</span>
+                <span class="hero-title-line">寄一张会唱歌的明信片</span>
+            </h1>
+            
+            <div class="hero-char" aria-hidden="true">墨</div>
+            
+            <p class="hero-subtitle">
+                以墨为迹，以音为忆<br>
+                写下此刻，封存成永恒的旋律
+            </p>
+            
+            <button class="hero-cta" id="heroCta" onclick="goToStage('compose')">
+                <span class="hero-cta-text">开始书写</span>
+                <span class="hero-cta-icon">→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========== Stage 2: Compose 书写 ========== -->
+    <section class="stage stage-compose" data-stage="compose">
+        <div class="compose-container">
+            <button class="back-btn" onclick="goToStage('hero')" aria-label="返回">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            
+            <div class="compose-card">
+                <label class="compose-label">
+                    <span class="compose-label-text">写下此刻的话语</span>
+                    <span class="compose-label-sub">给未来的自己，说点什么</span>
+                </label>
+                
+                <textarea 
+                    class="compose-textarea" 
+                    id="composeTextarea"
+                    placeholder="窗外的梧桐叶落了，想起那年夏天..."
+                    maxlength="200"
+                    rows="6"
+                ></textarea>
+                
+                <div class="compose-char-count">
+                    <span id="charCount">0</span> / 200
+                </div>
+                
+                <div class="compose-mood-row">
+                    <span class="compose-label-text">此刻的情绪</span>
+                    <div class="mood-tags" id="moodTags">
+                        <button class="mood-tag" data-mood="happy">
+                            <span class="mood-dot"></span>
+                            <span class="mood-name">快乐</span>
+                        </button>
+                        <button class="mood-tag" data-mood="sad">
+                            <span class="mood-dot"></span>
+                            <span class="mood-name">忧伤</span>
+                        </button>
+                        <button class="mood-tag" data-mood="nostalgic">
+                            <span class="mood-dot"></span>
+                            <span class="mood-name">怀旧</span>
+                        </button>
+                        <button class="mood-tag" data-mood="hopeful">
+                            <span class="mood-dot"></span>
+                            <span class="mood-name">期待</span>
+                        </button>
+                        <button class="mood-tag is-active" data-mood="calm">
+                            <span class="mood-dot"></span>
+                            <span class="mood-name">平静</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="compose-date-row">
+                    <span class="compose-label-text">寄出日期</span>
+                    <input type="date" class="compose-date-input" id="composeDate">
+                </div>
+                
+                <button class="submit-btn" id="submitBtn" onclick="startGeneration()">
+                    <span class="submit-btn-text">生成音乐明信片</span>
+                    <span class="submit-btn-icon">✦</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Stage 3: Result 明信片 ========== -->
+    <section class="stage stage-result" data-stage="result">
+        <div class="result-container">
+            <button class="back-btn" onclick="goToStage('compose')" aria-label="返回">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            
+            <div class="postcard-wrapper">
+                <span class="postcard-label">你的音乐明信片</span>
+                
+                <div class="postcard" id="postcard">
+                    <!-- 明信片视觉层 -->
+                    <div class="postcard-visual">
+                        <canvas class="postcard-canvas" id="postcardCanvas"></canvas>
+                        <div class="wuxing-seal" id="wuxingSeal">
+                            <span class="seal-char">商</span>
+                            <span class="seal-sub">金</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 明信片内容层 -->
+                    <div class="postcard-content">
+                        <p class="postcard-text" id="postcardText">
+                            窗外的梧桐叶落了，想起那年夏天...
+                        </p>
+                        
+                        <div class="postcard-divider"></div>
+                        
+                        <div class="postcard-meta">
+                            <span class="postcard-date" id="postcardDate">2024.08.15</span>
+                            <span class="postcard-mood" id="postcardMood">平静 · 商音</span>
+                            <span class="postcard-wuxing" id="postcardWuxing">五行属金</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 播放按钮 -->
+                <button class="play-btn" id="playBtn" onclick="toggleMusic()">
+                    <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div class="action-buttons">
+                <button class="action-btn" onclick="regenerate()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6M1 20v-6h6"/>
+                        <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+                    </svg>
+                    <span>重新生成</span>
+                </button>
+                <button class="action-btn action-btn-primary" onclick="saveImage()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>保存明信片</span>
+                </button>
+                <button class="action-btn" onclick="copyShareText()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18" cy="5" r="3"/>
+                        <circle cx="6" cy="12" r="3"/>
+                        <circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                    </svg>
+                    <span>分享</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 历史抽屉 ========== -->
+    <div class="history-drawer" id="historyDrawer">
+        <button class="history-toggle" id="historyToggle" onclick="toggleHistory()" aria-label="历史记录">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+        </button>
+        <div class="history-scroll">
+            <div class="history-header">
+                <h3>时光胶囊</h3>
+                <span class="history-count" id="historyCount">0 张</span>
+            </div>
+            <div class="history-thumbnails" id="historyThumbnails">
+                <!-- 历史缩略图由 JS 动态生成 -->
+            </div>
+            <div class="history-empty" id="historyEmpty">
+                <p>还没有明信片</p>
+                <p class="history-empty-sub">写下第一张吧</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 生成覆盖层 ========== -->
+    <div class="generating-overlay" id="generatingOverlay">
+        <div class="generating-content">
+            <div class="generating-icon">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="251" stroke-dashoffset="251" class="gen-circle"/>
+                </svg>
+            </div>
+            <p class="generating-text" id="generatingText">正在酝酿墨色...</p>
+            <div class="generating-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Toast ========== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- JS 脚本 -->
+    <script src="js/knowledge/wuxingKnowledge.js?v=8"></script>
+    <script src="js/moodAnalyzer.js?v=8"></script>
+    <script src="js/wuxingMusicEngine.js?v=8"></script>
+    <script src="js/musicPlayer.js?v=8"></script>
+    <script src="js/particleSystem.js?v=8"></script>
+    <script src="js/postcardGenerator.js?v=8"></script>
+    <script src="js/history.js?v=8"></script>
+    <script src="js/screenshot.js?v=8"></script>
+    <script src="js/optimizations.js?v=8"></script>
+    <script src="js/main.js?v=8"></script>
+
+    <!-- 内联 Stage 控制脚本 -->
+    <script>
+    // 墨·隙 Stage 系统
+    const StageSystem = {
+        currentStage: 'hero',
+        
+        init() {
+            this.setupKeyboardNav();
+            this.setupCanvasSync();
+            this.setupCursorGlow();
+        },
+        
+        goTo(stageName) {
+            const inkTransition = document.querySelector('.ink-transition');
+            inkTransition.classList.add('is-active');
+            
+            setTimeout(() => {
+                document.body.setAttribute('data-stage', stageName);
+                this.currentStage = stageName;
+                
+                // 触发阶段特定的初始化
+                if (stageName === 'compose') {
+                    document.getElementById('composeTextarea')?.focus();
+                }
+                if (stageName === 'result') {
+                    window.dispatchEvent(new CustomEvent('stage:result'));
+                }
+                
+                setTimeout(() => {
+                    inkTransition.classList.remove('is-active');
+                }, 400);
+            }, 500);
+        },
+        
+        setupKeyboardNav() {
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (this.currentStage === 'compose') this.goTo('hero');
+                    else if (this.currentStage === 'result') this.goTo('compose');
+                }
+                if (e.key === 'Enter' && !e.shiftKey && this.currentStage === 'compose') {
+                    const textarea = document.getElementById('composeTextarea');
+                    if (textarea && document.activeElement !== textarea) {
+                        startGeneration();
+                    }
+                }
+            });
+        },
+        
+        setupCanvasSync() {
+            const syncCanvasSize = () => {
+                const heroCanvas = document.getElementById('heroCanvas');
+                if (heroCanvas) {
+                    const dpr = window.devicePixelRatio || 1;
+                    heroCanvas.width = window.innerWidth * dpr;
+                    heroCanvas.height = window.innerHeight * dpr;
+                    heroCanvas.style.width = window.innerWidth + 'px';
+                    heroCanvas.style.height = window.innerHeight + 'px';
+                    const ctx = heroCanvas.getContext('2d');
+                    ctx.scale(dpr, dpr);
+                }
+            };
+            syncCanvasSize();
+            window.addEventListener('resize', syncCanvasSize);
+        },
+        
+        setupCursorGlow() {
+            const glow = document.getElementById('cursorGlow');
+            if (!glow) return;
+            
+            let mouseX = 0, mouseY = 0;
+            let glowX = 0, glowY = 0;
+            
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+            
+            function animate() {
+                glowX += (mouseX - glowX) * 0.1;
+                glowY += (mouseY - glowY) * 0.1;
+                glow.style.transform = `translate(${glowX - 150}px, ${glowY - 150}px)`;
+                requestAnimationFrame(animate);
+            }
+            animate();
+            
+            // 触摸设备隐藏
+            if ('ontouchstart' in window) {
+                glow.style.display = 'none';
+            }
+        }
+    };
+    
+    function goToStage(stageName) {
+        StageSystem.goTo(stageName);
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        StageSystem.init();
+    });
+    </script>
+</body>
+</html>

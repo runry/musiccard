@@ -1,0 +1,554 @@
+/* ============================================================
+   墨·隙 — 动画关键帧
+   水墨晕染、漂浮、脉冲、旋转等多种动效
+   ============================================================ */
+
+/* ---------- Hero 封面动画 ---------- */
+
+/* 整体淡入 */
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 文字逐字显现 */
+@keyframes charReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* 环境文字漂浮 */
+@keyframes ambientFloat {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+    }
+    25% {
+        transform: translateY(-8px) translateX(3px);
+    }
+    50% {
+        transform: translateY(-4px) translateX(-2px);
+    }
+    75% {
+        transform: translateY(-10px) translateX(2px);
+    }
+}
+
+/* ---------- Compose 书写页动画 ---------- */
+
+@keyframes composeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Result 结果页动画 ---------- */
+
+@keyframes resultFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 明信片漂浮 */
+@keyframes postcardFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-0.5deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(0.5deg);
+    }
+}
+
+/* 播放按钮脉冲 */
+@keyframes playPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(138, 123, 96, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 12px rgba(138, 123, 96, 0);
+    }
+}
+
+/* 生成中脉冲 */
+@keyframes genPulse {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* ---------- 墨滴扩散转场 ---------- */
+
+@keyframes inkSpread {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.8;
+        border-radius: 50%;
+    }
+    50% {
+        opacity: 1;
+        border-radius: 48% 52% 52% 48% / 45% 50% 50% 55%;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(30);
+        opacity: 0;
+        border-radius: 45% 55% 48% 52% / 52% 48% 55% 45%;
+    }
+}
+
+/* ---------- 历史缩略图滑入 ---------- */
+
+@keyframes thumbSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ---------- 旋转 ---------- */
+
+@keyframes spin {
+    from {
+        transform: rotate(-90deg);
+    }
+    to {
+        transform: rotate(270deg);
+    }
+}
+
+/* ---------- 各种出现动画 ---------- */
+
+/* 从下往上淡入 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 从上往下淡入 */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 从左往右淡入 */
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 从右往左淡入 */
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 缩放淡入 */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 弹性缩放 */
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 印章盖下效果 */
+@keyframes sealStamp {
+    0% {
+        opacity: 0;
+        transform: rotate(-15deg) scale(2);
+    }
+    60% {
+        opacity: 1;
+        transform: rotate(-2deg) scale(0.95);
+    }
+    80% {
+        transform: rotate(-4deg) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: rotate(-3deg) scale(1);
+    }
+}
+
+/* 墨晕扩散（用于粒子） */
+@keyframes inkBloom {
+    0% {
+        transform: scale(0);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* 波纹扩散 */
+@keyframes ripple {
+    0% {
+        transform: scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* 呼吸效果 */
+@keyframes breathe {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+/* 轻微摇摆 */
+@keyframes sway {
+    0%, 100% {
+        transform: rotate(-1deg);
+    }
+    50% {
+        transform: rotate(1deg);
+    }
+}
+
+/* 打字光标闪烁 */
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0;
+    }
+}
+
+/* 渐变流动 */
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* 粒子上升 */
+@keyframes particleRise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* 粒子漂浮 */
+@keyframes particleFloat {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    50% {
+        transform: translate(20px, -40px) rotate(180deg);
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translate(-10px, -80px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 飘落效果 */
+@keyframes fall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 脉冲光环 */
+@keyframes pulseRing {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* 抖动效果 */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-4px);
+    }
+    40% {
+        transform: translateX(4px);
+    }
+    60% {
+        transform: translateX(-3px);
+    }
+    80% {
+        transform: translateX(3px);
+    }
+}
+
+/* 淡入淡出 */
+@keyframes fadeInOut {
+    0%, 100% {
+        opacity: 0;
+    }
+    20%, 80% {
+        opacity: 1;
+    }
+}
+
+/* 滑入滑出（抽屉） */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* 翻转效果 */
+@keyframes flipIn {
+    from {
+        transform: perspective(400px) rotateY(90deg);
+        opacity: 0;
+    }
+    to {
+        transform: perspective(400px) rotateY(0);
+        opacity: 1;
+    }
+}
+
+/* 卷边效果 */
+@keyframes pageCurl {
+    0% {
+        transform-origin: top right;
+        transform: rotate(0deg);
+    }
+    100% {
+        transform-origin: top right;
+        transform: rotate(-5deg);
+    }
+}
+
+/* 水墨晕染背景 */
+@keyframes inkWash {
+    0% {
+        background-position: 0% 0%;
+        background-size: 100% 100%;
+    }
+    50% {
+        background-position: 50% 50%;
+        background-size: 120% 120%;
+    }
+    100% {
+        background-position: 0% 0%;
+        background-size: 100% 100%;
+    }
+}
+
+/* 波浪起伏 */
+@keyframes wave {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* 进度条流动 */
+@keyframes progressFlow {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 40px 0;
+    }
+}
+
+/* 光点闪烁 */
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* 延时分阶段出现 */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+.stagger-7 { animation-delay: 0.7s; }
+.stagger-8 { animation-delay: 0.8s; }
+.stagger-9 { animation-delay: 0.9s; }
+.stagger-10 { animation-delay: 1s; }
+
+/* 动画填充模式工具类 */
+.anim-fill-both {
+    animation-fill-mode: both;
+}
+
+.anim-fill-forwards {
+    animation-fill-mode: forwards;
+}
+
+.anim-fill-backwards {
+    animation-fill-mode: backwards;
+}
+
+/* 无限循环工具类 */
+.anim-infinite {
+    animation-iteration-count: infinite;
+}
+
+/* 缓动函数工具类 */
+.anim-ease-ink {
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.anim-ease-float {
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.anim-ease-bounce {
+    animation-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}

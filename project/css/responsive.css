@@ -1,0 +1,757 @@
+/* ============================================================
+   墨·隙 — 响应式适配
+   平板 / 手机 / 小屏手机 / 横屏 / 大屏 / 触摸设备 / 安全区域
+   ============================================================ */
+
+/* ---------- 大屏桌面 (1200px+) ---------- */
+@media (min-width: 1200px) {
+    html {
+        font-size: 18px;
+    }
+    
+    .hero-inner {
+        max-width: 640px;
+    }
+    
+    .compose-container {
+        max-width: 520px;
+    }
+    
+    .result-container {
+        max-width: 460px;
+    }
+    
+    .postcard {
+        border-radius: calc(var(--radius-xl) + 4px);
+    }
+    
+    .history-drawer.is-open .history-scroll {
+        width: 320px;
+    }
+    
+    .history-thumbnails {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+    }
+    
+    .cursor-glow {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+/* ---------- 超大屏 (1600px+) ---------- */
+@media (min-width: 1600px) {
+    .hero-char {
+        font-size: 22rem;
+    }
+    
+    .stage-hero::before {
+        width: 800px;
+        height: 800px;
+    }
+    
+    .mood-bleed {
+        filter: blur(100px);
+    }
+}
+
+/* ---------- 平板 (768px - 1024px) ---------- */
+@media (max-width: 1024px) and (min-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+    
+    .stage {
+        padding: var(--space-xl);
+    }
+    
+    .hero-char {
+        font-size: 14rem;
+    }
+    
+    .hero-ambient-text {
+        font-size: 2.5rem;
+        top: -50px;
+    }
+    
+    .compose-card {
+        padding: var(--space-lg);
+    }
+    
+    .postcard-content {
+        padding: var(--space-lg);
+    }
+    
+    .history-drawer.is-open .history-scroll {
+        width: 260px;
+    }
+}
+
+/* ---------- 小平板 / 大屏手机 (640px - 768px) ---------- */
+@media (max-width: 768px) and (min-width: 640px) {
+    html {
+        font-size: 15px;
+    }
+    
+    .hero-char {
+        font-size: 12rem;
+    }
+    
+    .hero-ambient-text {
+        font-size: 2rem;
+        top: -40px;
+    }
+    
+    .action-buttons {
+        gap: var(--space-sm);
+    }
+    
+    .action-btn {
+        padding: 10px 16px;
+        font-size: 0.8rem;
+    }
+    
+    .action-btn span {
+        display: none;
+    }
+    
+    .action-btn svg {
+        margin: 0;
+    }
+}
+
+/* ---------- 手机 (480px - 640px) ---------- */
+@media (max-width: 640px) {
+    html {
+        font-size: 14px;
+    }
+    
+    .stage {
+        padding: var(--space-lg);
+    }
+    
+    .hero-title {
+        font-size: 1.6rem;
+        letter-spacing: 0.06em;
+    }
+    
+    .hero-char {
+        font-size: 10rem;
+    }
+    
+    .hero-ambient-text {
+        font-size: 1.8rem;
+        top: -36px;
+        letter-spacing: 0.3em;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.85rem;
+        margin-bottom: var(--space-xl);
+    }
+    
+    .hero-cta {
+        padding: 14px 32px;
+        font-size: 0.9rem;
+    }
+    
+    .compose-container {
+        max-width: 100%;
+    }
+    
+    .back-btn {
+        top: -40px;
+        width: 36px;
+        height: 36px;
+    }
+    
+    .back-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .compose-card {
+        padding: var(--space-lg);
+        border-radius: var(--radius-lg);
+    }
+    
+    .compose-textarea {
+        min-height: 120px;
+        font-size: 0.9rem;
+    }
+    
+    .mood-tags {
+        gap: 6px;
+    }
+    
+    .mood-tag {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .mood-dot {
+        width: 6px;
+        height: 6px;
+    }
+    
+    .submit-btn {
+        padding: 14px;
+        font-size: 0.9rem;
+        margin-top: var(--space-lg);
+    }
+    
+    .result-container {
+        max-width: 100%;
+    }
+    
+    .postcard-label {
+        margin-bottom: var(--space-md);
+        font-size: 0.75rem;
+    }
+    
+    .postcard-content {
+        padding: var(--space-lg);
+    }
+    
+    .postcard-text {
+        font-size: 0.9rem;
+        min-height: 60px;
+    }
+    
+    .postcard-meta {
+        font-size: 0.7rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    
+    .play-btn {
+        width: 48px;
+        height: 48px;
+        bottom: -24px;
+    }
+    
+    .play-icon, .pause-icon {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .action-buttons {
+        margin-top: var(--space-xl);
+        gap: var(--space-sm);
+    }
+    
+    .action-btn {
+        padding: 10px 14px;
+        font-size: 0.75rem;
+        gap: 6px;
+    }
+    
+    .action-btn svg {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .wuxing-seal {
+        width: 44px;
+        height: 44px;
+        top: 12px;
+        right: 12px;
+    }
+    
+    .seal-char {
+        font-size: 1.1rem;
+    }
+    
+    .seal-sub {
+        font-size: 0.5rem;
+    }
+    
+    /* 手机端隐藏历史抽屉，改底部 */
+    .history-drawer {
+        top: auto;
+        bottom: 0;
+        right: 50%;
+        transform: translateX(50%);
+        flex-direction: column-reverse;
+    }
+    
+    .history-toggle {
+        border-radius: var(--radius-full) var(--radius-full) 0 0;
+    }
+    
+    .history-scroll {
+        height: 0;
+        width: 100vw;
+        max-height: 50vh;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    
+    .history-drawer.is-open .history-scroll {
+        width: 100vw;
+        height: 50vh;
+    }
+    
+    .history-thumbnails {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-sm);
+        padding: var(--space-sm);
+    }
+    
+    .cursor-glow {
+        display: none;
+    }
+    
+    .toast {
+        bottom: 80px;
+        font-size: 0.8rem;
+        padding: 10px 20px;
+    }
+    
+    .generating-text {
+        font-size: 0.9rem;
+    }
+    
+    .generating-icon {
+        width: 64px;
+        height: 64px;
+    }
+}
+
+/* ---------- 小屏手机 (380px - 480px) ---------- */
+@media (max-width: 480px) {
+    html {
+        font-size: 13px;
+    }
+    
+    .stage {
+        padding: var(--space-md);
+    }
+    
+    .hero-title {
+        font-size: 1.4rem;
+    }
+    
+    .hero-char {
+        font-size: 8rem;
+    }
+    
+    .hero-ambient-text {
+        font-size: 1.5rem;
+        top: -30px;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.8rem;
+    }
+    
+    .compose-card {
+        padding: var(--space-md);
+    }
+    
+    .compose-textarea {
+        min-height: 100px;
+        padding: var(--space-sm);
+    }
+    
+    .compose-mood-row,
+    .compose-date-row {
+        margin-top: var(--space-md);
+    }
+    
+    .mood-tag {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+    
+    .mood-name {
+        display: none;
+    }
+    
+    .mood-tag.is-active .mood-name {
+        display: inline;
+    }
+    
+    .submit-btn {
+        padding: 12px;
+    }
+    
+    .postcard-content {
+        padding: var(--space-md);
+    }
+    
+    .postcard-text {
+        font-size: 0.85rem;
+        line-height: 1.8;
+    }
+    
+    .postcard-divider {
+        margin: var(--space-sm) 0;
+    }
+    
+    .action-buttons {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .action-btn {
+        flex-shrink: 0;
+    }
+    
+    .wuxing-seal {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .seal-char {
+        font-size: 1rem;
+    }
+    
+    .history-thumbnails {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ---------- 超小屏手机 (<380px) ---------- */
+@media (max-width: 380px) {
+    html {
+        font-size: 12px;
+    }
+    
+    .hero-title {
+        font-size: 1.25rem;
+    }
+    
+    .hero-char {
+        font-size: 6.5rem;
+    }
+    
+    .hero-cta {
+        padding: 12px 28px;
+    }
+    
+    .compose-label-text {
+        font-size: 0.9rem;
+    }
+    
+    .postcard-meta {
+        font-size: 0.65rem;
+    }
+    
+    .play-btn {
+        width: 44px;
+        height: 44px;
+        bottom: -22px;
+    }
+}
+
+/* ---------- 横屏手机 ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+    .stage {
+        padding: var(--space-md);
+    }
+    
+    .hero-inner {
+        max-width: 480px;
+    }
+    
+    .hero-title {
+        font-size: 1.5rem;
+        margin-bottom: var(--space-md);
+    }
+    
+    .hero-char {
+        font-size: 8rem;
+    }
+    
+    .hero-subtitle {
+        margin-bottom: var(--space-lg);
+    }
+    
+    .compose-container {
+        max-width: 520px;
+    }
+    
+    .compose-card {
+        padding: var(--space-md);
+    }
+    
+    .compose-textarea {
+        min-height: 80px;
+    }
+    
+    .compose-mood-row,
+    .compose-date-row {
+        margin-top: var(--space-sm);
+    }
+    
+    .submit-btn {
+        margin-top: var(--space-md);
+        padding: 10px;
+    }
+    
+    .result-container {
+        max-width: 520px;
+        display: flex;
+        gap: var(--space-lg);
+        align-items: center;
+    }
+    
+    .postcard-wrapper {
+        flex: 1;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        margin-top: 0;
+    }
+    
+    .history-drawer {
+        display: none;
+    }
+    
+    .back-btn {
+        top: -36px;
+    }
+}
+
+/* ---------- 横屏平板 ---------- */
+@media (min-width: 768px) and (orientation: landscape) and (max-height: 600px) {
+    .stage {
+        padding: var(--space-lg);
+    }
+    
+    .hero-char {
+        font-size: 12rem;
+    }
+    
+    .compose-card {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+/* ---------- 触摸设备优化 ---------- */
+@media (hover: none) and (pointer: coarse) {
+    /* 移除悬停效果，改用点击反馈 */
+    .hero-cta:hover,
+    .submit-btn:hover,
+    .mood-tag:hover,
+    .action-btn:hover,
+    .play-btn:hover,
+    .back-btn:hover,
+    .history-toggle:hover {
+        transform: none;
+    }
+    
+    .hero-cta:active,
+    .submit-btn:active,
+    .action-btn:active,
+    .play-btn:active {
+        transform: scale(0.97);
+        opacity: 0.9;
+    }
+    
+    .mood-tag:active {
+        transform: scale(0.95);
+    }
+    
+    .history-thumb:active {
+        transform: scale(0.97);
+    }
+    
+    /* 增大可点击区域 */
+    .mood-tag,
+    .action-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .back-btn,
+    .history-toggle {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    /* 隐藏光标光晕 */
+    .cursor-glow {
+        display: none;
+    }
+    
+    /* 触摸滚动优化 */
+    .history-scroll,
+    .compose-textarea {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* ---------- 安全区域适配 (iOS 刘海屏等) ---------- */
+@supports (padding-top: env(safe-area-inset-top)) {
+    body {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+    
+    .stage {
+        padding-top: calc(var(--space-xl) + env(safe-area-inset-top));
+        padding-bottom: calc(var(--space-xl) + env(safe-area-inset-bottom));
+        padding-left: calc(var(--space-xl) + env(safe-area-inset-left));
+        padding-right: calc(var(--space-xl) + env(safe-area-inset-right));
+    }
+    
+    .toast {
+        bottom: calc(40px + env(safe-area-inset-bottom));
+    }
+    
+    .history-drawer {
+        padding-right: env(safe-area-inset-right);
+    }
+    
+    @media (max-width: 640px) {
+        .history-drawer {
+            padding-right: 0;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    }
+}
+
+/* ---------- 打印样式 ---------- */
+@media print {
+    /* 隐藏交互元素 */
+    .hero-canvas,
+    .cursor-glow,
+    .paper-texture,
+    .mood-bleed,
+    .ink-transition,
+    .history-drawer,
+    .hero-cta,
+    .back-btn,
+    .play-btn,
+    .action-buttons,
+    .compose-container,
+    .stage-hero,
+    .stage-compose {
+        display: none !important;
+    }
+    
+    /* 只显示结果页 */
+    .stage {
+        position: static;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        padding: 0;
+        height: auto;
+    }
+    
+    .result-container {
+        max-width: 100%;
+        animation: none;
+    }
+    
+    .postcard-wrapper {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .postcard {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        animation: none;
+        page-break-inside: avoid;
+    }
+    
+    .postcard::before,
+    .postcard::after {
+        display: none;
+    }
+    
+    .wuxing-seal {
+        animation: none;
+    }
+    
+    /* 打印背景色 */
+    body {
+        background: white !important;
+        color: black !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    /* A6 明信片尺寸 */
+    @page {
+        size: A6;
+        margin: 10mm;
+    }
+}
+
+/* ---------- 高 DPI 屏幕优化 ---------- */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+    .paper-texture {
+        background-size: 150px 150px;
+    }
+}
+
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 3dppx) {
+    .paper-texture {
+        background-size: 100px 100px;
+    }
+}
+
+/* ---------- 窄屏高度优化 ---------- */
+@media (max-height: 600px) and (orientation: portrait) {
+    .hero-char {
+        font-size: 8rem;
+    }
+    
+    .hero-ambient-text {
+        top: -30px;
+    }
+    
+    .hero-subtitle {
+        margin-bottom: var(--space-lg);
+    }
+    
+    .compose-textarea {
+        min-height: 100px;
+    }
+    
+    .submit-btn {
+        margin-top: var(--space-md);
+    }
+}
+
+/* ---------- 超短屏高度 ---------- */
+@media (max-height: 480px) and (orientation: portrait) {
+    .hero-title {
+        font-size: 1.2rem;
+        margin-bottom: var(--space-sm);
+    }
+    
+    .hero-char {
+        font-size: 6rem;
+    }
+    
+    .hero-subtitle {
+        margin-bottom: var(--space-md);
+        font-size: 0.75rem;
+    }
+    
+    .compose-card {
+        padding: var(--space-sm);
+    }
+    
+    .compose-label {
+        margin-bottom: var(--space-xs);
+    }
+    
+    .compose-textarea {
+        min-height: 80px;
+        padding: var(--space-xs);
+    }
+}

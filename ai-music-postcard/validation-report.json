@@ -1,0 +1,111 @@
+{
+  "success": true,
+  "outcome": "passed",
+  "repairable": true,
+  "terminalViolations": [],
+  "terminalBlockingSummary": null,
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.07.22.00.00.00",
+    "version_source": "skill-release-manifest.json",
+    "runtime_skill_dir": "c:\\Users\\sir run\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+    "recorded_at": null,
+    "expected_version": "2026.07.22.00.00.00",
+    "status": "manifest_fallback",
+    "read_status": "ok",
+    "reason": "runtime-orchestration-summary.json missing skillProvenance; used skill-release-manifest.json"
+  },
+  "operatingMode": "library-bound",
+  "renderBlockingErrorCount": 0,
+  "softWarningCount": 7,
+  "renderBlockingErrors": [],
+  "errorSignatures": [],
+  "softWarnings": [
+    "[orchestration-summary] runtime-orchestration-summary.json is missing skillProvenance.name/version/version_source. Version provenance will be reported as observed_unknown by external evaluators.",
+    "[repair-ledger] validationRepairLedger[0].repairActions[0].preEditFileHashes[] is missing (legacy optional evidence)",
+    "[repair-ledger] validationRepairLedger[0].repairActions[0].postEditFileHashes[] is missing (legacy optional evidence)",
+    "[mobile-bottom-overlay] pages/result.html: bottom fixed/absolute CTA or navigation found. Ensure it has safe-area spacing and does not cover content. Evidence: class=\"absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-primary/60 to-transparent\"",
+    "[library-bound-css] create.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.mood-chip, .selected, .btn-primary). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
+    "[library-bound-css] generating.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.gen-waveform, .gen-bar, .gen-particle, .gen-dot). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
+    "[library-bound-css] result.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.play-btn, .postcard-cover). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead."
+  ],
+  "repairPlanHints": [],
+  "repairActionTable": [],
+  "errorCount": 0,
+  "warningCount": 7,
+  "errors": [],
+  "warnings": [
+    "[orchestration-summary] runtime-orchestration-summary.json is missing skillProvenance.name/version/version_source. Version provenance will be reported as observed_unknown by external evaluators.",
+    "[repair-ledger] validationRepairLedger[0].repairActions[0].preEditFileHashes[] is missing (legacy optional evidence)",
+    "[repair-ledger] validationRepairLedger[0].repairActions[0].postEditFileHashes[] is missing (legacy optional evidence)",
+    "[mobile-bottom-overlay] pages/result.html: bottom fixed/absolute CTA or navigation found. Ensure it has safe-area spacing and does not cover content. Evidence: class=\"absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-primary/60 to-transparent\"",
+    "[library-bound-css] create.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.mood-chip, .selected, .btn-primary). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
+    "[library-bound-css] generating.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.gen-waveform, .gen-bar, .gen-particle, .gen-dot). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
+    "[library-bound-css] result.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.play-btn, .postcard-cover). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead."
+  ],
+  "validationRunDisciplineStatus": {
+    "declared": false,
+    "restoreMode": false,
+    "maxFullValidationRuns": null,
+    "validationHistoryCount": 2,
+    "repairLedgerCount": 1,
+    "softWarningsTriggerRepair": null,
+    "terminalState": null,
+    "nextAction": null,
+    "violations": [],
+    "success": true
+  },
+  "terminalState": null,
+  "nextCheck": {
+    "type": "finish-readiness",
+    "command": "node \"c:\\Users\\sir run\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs\" \"d:\\cope2\\musiccard\\ai-music-postcard\" --check=all",
+    "fullValidationAllowed": false,
+    "reason": "workspace validation passed; run complete finish readiness before final delivery"
+  },
+  "repairBatch": [],
+  "repairContextPacket": {
+    "schema_version": "1.0",
+    "purpose": "small-context repair packet; read this before full validation-report.json",
+    "success": true,
+    "terminalState": null,
+    "skillProvenance": {
+      "name": "solo-design",
+      "version": "2026.07.22.00.00.00",
+      "version_source": "skill-release-manifest.json",
+      "runtime_skill_dir": "c:\\Users\\sir run\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+      "recorded_at": null,
+      "expected_version": "2026.07.22.00.00.00",
+      "status": "manifest_fallback",
+      "read_status": "ok",
+      "reason": "runtime-orchestration-summary.json missing skillProvenance; used skill-release-manifest.json"
+    },
+    "renderBlockingErrorCount": 0,
+    "softWarningCount": 7,
+    "renderBlockingErrors": [],
+    "repairActionTable": [],
+    "nextCheck": {
+      "type": "finish-readiness",
+      "command": "node \"c:\\Users\\sir run\\.trae-cn\\builtin\\design\\default\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs\" \"d:\\cope2\\musiccard\\ai-music-postcard\" --check=all",
+      "fullValidationAllowed": false,
+      "reason": "workspace validation passed; run complete finish readiness before final delivery"
+    },
+    "forbidden": [
+      "do not read validator source",
+      "do not rerun full validation when nextCheck.fullValidationAllowed=false",
+      "do not start preview/browser unless user explicitly asks",
+      "do not hand-edit repair ledger fields"
+    ]
+  },
+  "projectFileHashes": {
+    "ai-music-postcard.design": "bebeff76029254ea99448b241a156b21e353ea5022491d9376e17e15c36375ae",
+    "colors_and_type.css": "98913957ca84b0e2e133a54bc8272da3281a8cf87b99e6a75d8be80f59137b54",
+    "runtime-orchestration-summary.json": "45ec27c892a7afc97030a29b851e407a9c943c9c336ad8848bb706d79a649d44",
+    "pages/create.html": "cc8985e903c599e161d4f8258182303eba2333007b29f56518e595e346116638",
+    "pages/generating.html": "9d37c671d546555ea05ec22c4b425c49d6afc7f1075353f1f3e7d436c7321efe",
+    "pages/result.html": "e3e3dec1e981624e309fc49c5a2bf7353ca1df5b3a98ee5d7cd328f9270f0260"
+  },
+  "designDir": "d:\\cope2\\musiccard\\ai-music-postcard",
+  "expectedPages": null,
+  "requireInteractions": null,
+  "checkedAt": "2026-08-02T14:30:39.457Z"
+}

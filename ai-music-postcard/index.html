@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 音乐明信片</title>
+    <meta http-equiv="refresh" content="0;url=pages/create.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fbfaf9;
+            color: #3b352b;
+            font-family: Fraunces, ui-serif, serif;
+            padding: 24px;
+        }
+        .container { text-align: center; }
+        .logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(155, 150, 95, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 28px;
+        }
+        h1 { font-size: 28px; font-weight: 500; margin-bottom: 8px; letter-spacing: 0.02em; }
+        p { font-size: 14px; color: #978365; font-style: italic; font-weight: 300; margin-bottom: 32px; }
+        .links { display: flex; flex-direction: column; gap: 12px; }
+        a {
+            display: block;
+            padding: 14px 32px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+        .btn-primary { background: #3b352b; color: #fbfaf9; }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-secondary { border: 1px solid #e1dccf; color: #3b352b; }
+        .btn-secondary:hover { background: rgba(203,192,170,0.15); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">♪</div>
+        <h1>AI 音乐明信片</h1>
+        <p>写下你的心情，AI 为你谱成旋律</p>
+        <div class="links">
+            <a href="pages/create.html" class="btn-primary">开始创作</a>
+            <a href="pages/generating.html" class="btn-secondary">生成中页面</a>
+            <a href="pages/result.html" class="btn-secondary">结果页面</a>
+        </div>
+    </div>
+</body>
+</html>

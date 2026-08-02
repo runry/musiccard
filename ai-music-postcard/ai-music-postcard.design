@@ -1,0 +1,113 @@
+{
+  "data": [
+    {
+      "id": "page-create",
+      "title": "创建明信片",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1751552130000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 375,
+          "sourceHash": "fnv1a-d8f60336",
+          "measuredAt": 1785680378657
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/create.html",
+        "interactions": [
+          {
+            "domId": "cta-generating",
+            "targetPageId": "page-generating",
+            "transitionLabel": "开始生成"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-generating",
+      "title": "生成中",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1751552130000,
+      "canvasData": {
+        "x": 309,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 375,
+          "sourceHash": "fnv1a-d8fd3b6c",
+          "measuredAt": 1785681541728
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/generating.html",
+        "interactions": [
+          {
+            "domId": "cta-result",
+            "targetPageId": "page-result",
+            "transitionLabel": "生成完成"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-result",
+      "title": "你的音乐明信片",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1751552130000,
+      "canvasData": {
+        "x": 618,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 375,
+          "sourceHash": "fnv1a-88a77d4b",
+          "measuredAt": 1785680378657
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/result.html",
+        "interactions": [
+          {
+            "domId": "back-create",
+            "targetPageId": "page-create",
+            "hideEdge": true,
+            "transitionLabel": "返回"
+          },
+          {
+            "domId": "new-postcard",
+            "targetPageId": "page-create",
+            "hideEdge": true,
+            "transitionLabel": "再写一张"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "mobile",
+    "projectName": "AI音乐明信片",
+    "designLibrary": {
+      "name": "Golden Time",
+      "id": "dl_builtin_golden_time",
+      "version": 0,
+      "scope": "built-in-global",
+      "path": "c:\\Users\\sir run\\.trae-cn\\design_libraries\\Golden Time",
+      "versionSource": null
+    },
+    "showEdge": true,
+    "visualEditorEnabled": true
+  }
+}

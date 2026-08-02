@@ -1,0 +1,1120 @@
+/* ============================================================
+   墨·隙 — 主样式文件
+   墨色基底 + 宣纸纹理 + 情绪浸染 + 墨滴转场
+   ============================================================ */
+
+/* ---------- :root 变量 ---------- */
+:root {
+    /* 墨色基底 */
+    --ink-900: #1a1510;
+    --ink-800: #2a2318;
+    --ink-700: #3d3425;
+    --ink-600: #524732;
+    --ink-500: #6b5d45;
+    --ink-400: #8a7b60;
+    --ink-300: #a8997d;
+    --ink-200: #c9bda3;
+    --ink-100: #e5ddd0;
+    --ink-50: #f5f0e8;
+    
+    /* 纸色 */
+    --paper-100: #faf7f2;
+    --paper-200: #f5f0e8;
+    --paper-300: #ede6d9;
+    --paper-400: #e3dacb;
+    
+    /* 情绪色（默认平静 - 商音金） */
+    --mood-color: #e8e4dc;
+    --mood-color-rgb: 232, 228, 220;
+    --mood-color-deep: #a8997d;
+    --mood-gradient-start: #f5f0e8;
+    --mood-gradient-end: #e5ddd0;
+    
+    /* 间距 */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+    
+    /* 字体 */
+    --font-brush: 'Ma Shan Zheng', 'ZCOOL XiaoWei', cursive;
+    --font-kai: 'ZCOOL XiaoWei', 'Ma Shan Zheng', serif;
+    --font-serif: 'Cormorant Garamond', 'ZCOOL XiaoWei', serif;
+    --font-body: 'ZCOOL XiaoWei', 'Cormorant Garamond', system-ui, sans-serif;
+    
+    /* 动效 */
+    --ease-ink: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-float: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --duration-fast: 0.2s;
+    --duration-normal: 0.4s;
+    --duration-slow: 0.8s;
+    --duration-ink: 1.2s;
+    
+    /* 阴影 */
+    --shadow-ink-sm: 0 2px 8px rgba(26, 21, 16, 0.06);
+    --shadow-ink-md: 0 8px 24px rgba(26, 21, 16, 0.08);
+    --shadow-ink-lg: 0 16px 48px rgba(26, 21, 16, 0.12);
+    --shadow-ink-inset: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    
+    /* 圆角 */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--paper-100);
+    color: var(--ink-800);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+}
+
+input, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    border: none;
+    outline: none;
+    background: none;
+    resize: none;
+}
+
+/* ---------- 粒子画布 ---------- */
+.hero-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* ---------- 光标光晕 ---------- */
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 153, 125, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: multiply;
+    transition: opacity var(--duration-normal) var(--ease-ink);
+}
+
+/* ---------- Stage 系统 ---------- */
+.stage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl);
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity var(--duration-slow) var(--ease-ink),
+                transform var(--duration-slow) var(--ease-ink),
+                visibility var(--duration-slow);
+}
+
+body[data-stage="hero"] .stage-hero,
+body[data-stage="compose"] .stage-compose,
+body[data-stage="result"] .stage-result {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ---------- Stage 1: Hero 封面 ---------- */
+.stage-hero {
+    text-align: center;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 20;
+    max-width: 560px;
+    animation: heroFadeIn 1.2s var(--ease-ink) both;
+}
+
+.hero-title {
+    font-family: var(--font-kai);
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--ink-800);
+    margin-bottom: var(--space-xl);
+    letter-spacing: 0.08em;
+}
+
+.hero-title-line {
+    display: block;
+    animation: charReveal 0.8s var(--ease-ink) both;
+}
+
+.hero-title-line:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.hero-char {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-brush);
+    font-size: clamp(12rem, 30vw, 20rem);
+    color: var(--ink-200);
+    opacity: 0.15;
+    z-index: -1;
+    user-select: none;
+    animation: ambientFloat 6s ease-in-out infinite;
+}
+
+.hero-char::after {
+    content: '隙';
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    font-size: 0.6em;
+    color: var(--mood-color-deep);
+    opacity: 0.3;
+    filter: blur(1px);
+    transform: rotate(-5deg);
+}
+
+.hero-subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+    color: var(--ink-500);
+    line-height: 1.8;
+    margin-bottom: var(--space-2xl);
+    font-weight: 300;
+}
+
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 16px 40px;
+    background: var(--ink-800);
+    color: var(--paper-100);
+    border-radius: var(--radius-full);
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    transition: all var(--duration-normal) var(--ease-ink);
+    box-shadow: var(--shadow-ink-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left var(--duration-slow) var(--ease-ink);
+}
+
+.hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-ink-lg);
+}
+
+.hero-cta:hover::before {
+    left: 100%;
+}
+
+.hero-cta-icon {
+    transition: transform var(--duration-normal) var(--ease-float);
+}
+
+.hero-cta:hover .hero-cta-icon {
+    transform: translateX(4px);
+}
+
+.hero-ambient-text {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-brush);
+    font-size: 3rem;
+    color: var(--ink-300);
+    opacity: 0.2;
+    letter-spacing: 0.5em;
+    user-select: none;
+}
+
+.hero-ambient-text span {
+    display: inline-block;
+    animation: ambientFloat 4s ease-in-out infinite;
+}
+
+.hero-ambient-text span:nth-child(2) { animation-delay: 0.3s; }
+.hero-ambient-text span:nth-child(3) { animation-delay: 0.6s; }
+
+/* 封面光晕效果 */
+.stage-hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--mood-color) 0%, transparent 60%);
+    opacity: 0.4;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: -1;
+    animation: ambientFloat 8s ease-in-out infinite;
+}
+
+/* ---------- Stage 2: Compose 书写 ---------- */
+.compose-container {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    z-index: 20;
+    animation: composeSlideUp 0.8s var(--ease-ink) both;
+}
+
+.back-btn {
+    position: absolute;
+    top: -48px;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-500);
+    border-radius: var(--radius-full);
+    transition: all var(--duration-fast) var(--ease-ink);
+}
+
+.back-btn:hover {
+    color: var(--ink-800);
+    background: var(--ink-100);
+}
+
+.back-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.compose-card {
+    background: var(--paper-100);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-ink-lg), var(--shadow-ink-inset);
+    border: 1px solid var(--ink-100);
+}
+
+.compose-label {
+    display: block;
+    margin-bottom: var(--space-md);
+}
+
+.compose-label-text {
+    display: block;
+    font-family: var(--font-kai);
+    font-size: 1rem;
+    color: var(--ink-700);
+    letter-spacing: 0.05em;
+}
+
+.compose-label-sub {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--ink-400);
+    margin-top: 2px;
+    font-style: italic;
+}
+
+.compose-textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: var(--space-md);
+    background: var(--paper-200);
+    border-radius: var(--radius-lg);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--ink-700);
+    border: 1px solid transparent;
+    transition: all var(--duration-normal) var(--ease-ink);
+    font-family: var(--font-kai);
+    letter-spacing: 0.02em;
+}
+
+.compose-textarea:focus {
+    border-color: var(--ink-300);
+    background: var(--paper-100);
+    box-shadow: 0 0 0 4px rgba(168, 153, 125, 0.1);
+}
+
+.compose-textarea::placeholder {
+    color: var(--ink-300);
+    font-style: italic;
+}
+
+.compose-char-count {
+    text-align: right;
+    font-size: 0.75rem;
+    color: var(--ink-400);
+    margin-top: var(--space-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.compose-mood-row {
+    margin-top: var(--space-lg);
+}
+
+.compose-mood-row > .compose-label-text {
+    margin-bottom: var(--space-md);
+}
+
+.mood-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.mood-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--paper-200);
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    transition: all var(--duration-fast) var(--ease-ink);
+    border: 1px solid transparent;
+}
+
+.mood-tag:hover {
+    background: var(--paper-300);
+}
+
+.mood-tag.is-active {
+    background: var(--ink-800);
+    color: var(--paper-100);
+    border-color: var(--ink-800);
+}
+
+.mood-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+}
+
+.compose-date-row {
+    margin-top: var(--space-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.compose-date-input {
+    padding: 8px 12px;
+    background: var(--paper-200);
+    border-radius: var(--radius-md);
+    color: var(--ink-700);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-ink);
+}
+
+.compose-date-input:hover {
+    background: var(--paper-300);
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: var(--space-xl);
+    padding: 16px;
+    background: var(--ink-800);
+    color: var(--paper-100);
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    transition: all var(--duration-normal) var(--ease-ink);
+    box-shadow: var(--shadow-ink-md);
+    font-family: var(--font-kai);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-ink-lg);
+}
+
+.submit-btn-icon {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ---------- Stage 3: Result 明信片 ---------- */
+.result-container {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    z-index: 20;
+    animation: resultFadeIn 0.8s var(--ease-ink) both;
+}
+
+.postcard-wrapper {
+    position: relative;
+}
+
+.postcard-label {
+    display: block;
+    text-align: center;
+    font-family: var(--font-kai);
+    font-size: 0.85rem;
+    color: var(--ink-400);
+    letter-spacing: 0.2em;
+    margin-bottom: var(--space-lg);
+    text-transform: uppercase;
+}
+
+.postcard {
+    position: relative;
+    background: var(--paper-100);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-ink-lg);
+    animation: postcardFloat 6s ease-in-out infinite;
+}
+
+/* 明信片墨边效果 */
+.postcard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: var(--radius-xl);
+    pointer-events: none;
+    z-index: 10;
+    box-shadow: 
+        inset 0 0 40px rgba(26, 21, 16, 0.08),
+        inset 0 0 100px rgba(26, 21, 16, 0.04);
+}
+
+.postcard::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 5;
+    background: linear-gradient(135deg, 
+        rgba(var(--mood-color-rgb), 0.1) 0%, 
+        transparent 40%, 
+        transparent 60%, 
+        rgba(var(--mood-color-rgb), 0.08) 100%);
+}
+
+.postcard-visual {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, var(--mood-gradient-start), var(--mood-gradient-end));
+    overflow: hidden;
+}
+
+.postcard-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.wuxing-seal {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+    background: var(--ink-800);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--paper-100);
+    transform: rotate(-3deg);
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    animation: sealStamp 0.6s var(--ease-float) both;
+    animation-delay: 0.5s;
+}
+
+.seal-char {
+    font-family: var(--font-brush);
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.seal-sub {
+    font-size: 0.6rem;
+    opacity: 0.7;
+    letter-spacing: 0.1em;
+}
+
+.postcard-content {
+    padding: var(--space-xl);
+    position: relative;
+    z-index: 3;
+}
+
+.postcard-text {
+    font-family: var(--font-kai);
+    font-size: 1rem;
+    line-height: 2;
+    color: var(--ink-700);
+    letter-spacing: 0.05em;
+    min-height: 80px;
+}
+
+.postcard-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ink-200), transparent);
+    margin: var(--space-md) 0;
+}
+
+.postcard-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--ink-400);
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.postcard-date {
+    font-variant-numeric: tabular-nums;
+}
+
+.postcard-mood {
+    font-family: var(--font-kai);
+    color: var(--mood-color-deep);
+}
+
+.postcard-wuxing {
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* 播放按钮 */
+.play-btn {
+    position: absolute;
+    left: 50%;
+    bottom: -28px;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--ink-800);
+    color: var(--paper-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-ink-lg);
+    z-index: 20;
+    transition: all var(--duration-normal) var(--ease-ink);
+}
+
+.play-btn:hover {
+    transform: translateX(-50%) scale(1.08);
+}
+
+.play-btn.is-playing {
+    animation: playPulse 2s ease-in-out infinite;
+}
+
+.play-icon, .pause-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.play-btn .pause-icon { display: none; }
+.play-btn.is-playing .play-icon { display: none; }
+.play-btn.is-playing .pause-icon { display: block; }
+
+/* 操作按钮 */
+.action-buttons {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-2xl);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--paper-100);
+    border: 1px solid var(--ink-100);
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    transition: all var(--duration-fast) var(--ease-ink);
+    box-shadow: var(--shadow-ink-sm);
+}
+
+.action-btn:hover {
+    background: var(--paper-200);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-ink-md);
+}
+
+.action-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.action-btn-primary {
+    background: var(--ink-800);
+    color: var(--paper-100);
+    border-color: var(--ink-800);
+}
+
+.action-btn-primary:hover {
+    background: var(--ink-700);
+}
+
+/* ---------- Stage 4: 历史抽屉 ---------- */
+.history-drawer {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    display: flex;
+    align-items: center;
+}
+
+.history-toggle {
+    width: 40px;
+    height: 40px;
+    background: var(--paper-100);
+    border-radius: var(--radius-full) 0 0 var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-500);
+    box-shadow: var(--shadow-ink-md);
+    transition: all var(--duration-fast) var(--ease-ink);
+    flex-shrink: 0;
+}
+
+.history-toggle:hover {
+    color: var(--ink-800);
+    width: 44px;
+}
+
+.history-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.history-scroll {
+    width: 0;
+    height: 70vh;
+    max-height: 600px;
+    background: var(--paper-100);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    box-shadow: var(--shadow-ink-lg);
+    overflow: hidden;
+    transition: width var(--duration-normal) var(--ease-ink);
+    opacity: 0;
+}
+
+.history-drawer.is-open .history-scroll {
+    width: 280px;
+    opacity: 1;
+}
+
+.history-header {
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--ink-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.history-header h3 {
+    font-family: var(--font-kai);
+    font-size: 0.95rem;
+    color: var(--ink-700);
+    font-weight: 400;
+}
+
+.history-count {
+    font-size: 0.75rem;
+    color: var(--ink-400);
+}
+
+.history-thumbnails {
+    padding: var(--space-md);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+    max-height: calc(100% - 60px);
+    overflow-y: auto;
+}
+
+.history-thumb {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-ink);
+    background: var(--paper-200);
+    animation: thumbSlideIn 0.4s var(--ease-ink) both;
+}
+
+.history-thumb:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-ink-md);
+}
+
+.history-thumb-canvas {
+    width: 100%;
+    height: 70%;
+    display: block;
+}
+
+.history-thumb-info {
+    padding: 6px 8px;
+    background: var(--paper-100);
+}
+
+.history-thumb-date {
+    font-size: 0.65rem;
+    color: var(--ink-400);
+    font-variant-numeric: tabular-nums;
+}
+
+.history-thumb-text {
+    font-size: 0.7rem;
+    color: var(--ink-600);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-kai);
+}
+
+.history-empty {
+    padding: var(--space-xl);
+    text-align: center;
+    color: var(--ink-300);
+    display: none;
+}
+
+.history-empty p {
+    font-size: 0.85rem;
+}
+
+.history-empty-sub {
+    font-size: 0.75rem;
+    margin-top: 4px;
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.history-thumbnails:empty + .history-empty {
+    display: block;
+}
+
+/* ---------- 生成覆盖层 ---------- */
+.generating-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--duration-normal) var(--ease-ink);
+}
+
+.generating-overlay.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.generating-content {
+    text-align: center;
+}
+
+.generating-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--space-lg);
+    color: var(--ink-400);
+    animation: genPulse 2s ease-in-out infinite;
+}
+
+.generating-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.gen-circle {
+    transform-origin: center;
+    transform: rotate(-90deg);
+    animation: spin 2s linear infinite;
+}
+
+.generating-text {
+    font-family: var(--font-kai);
+    font-size: 1rem;
+    color: var(--ink-600);
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-md);
+}
+
+.generating-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.generating-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-300);
+    animation: genPulse 1.4s ease-in-out infinite;
+}
+
+.generating-dots span:nth-child(2) { animation-delay: 0.2s; }
+.generating-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ---------- Toast ---------- */
+.toast {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    padding: 12px 24px;
+    background: var(--ink-800);
+    color: var(--paper-100);
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--duration-normal) var(--ease-ink);
+    box-shadow: var(--shadow-ink-lg);
+    pointer-events: none;
+}
+
+.toast.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- 激进设计：墨滴转场 ---------- */
+.ink-transition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-ink);
+}
+
+.ink-transition.is-active {
+    opacity: 1;
+}
+
+.ink-drop {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--ink-900);
+    transform: scale(0);
+}
+
+.ink-transition.is-active .ink-drop {
+    animation: inkSpread var(--duration-ink) var(--ease-ink) forwards;
+}
+
+.ink-drop-1 {
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    transform: translate(-50%, -50%) scale(0);
+    animation-delay: 0s;
+}
+
+.ink-drop-2 {
+    top: 30%;
+    left: 30%;
+    width: 60px;
+    height: 60px;
+    transform: translate(-50%, -50%) scale(0);
+    animation-delay: 0.1s;
+}
+
+.ink-drop-3 {
+    top: 70%;
+    left: 70%;
+    width: 80px;
+    height: 80px;
+    transform: translate(-50%, -50%) scale(0);
+    animation-delay: 0.15s;
+}
+
+/* ---------- 激进设计：宣纸纹理层 ---------- */
+.paper-texture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.8;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    mix-blend-mode: multiply;
+}
+
+/* ---------- 激进设计：情绪背景浸染层 ---------- */
+.mood-bleed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 30% 20%, var(--mood-color) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, var(--mood-color) 0%, transparent 50%);
+    opacity: 0.3;
+    transition: all var(--duration-ink) var(--ease-ink);
+    filter: blur(80px);
+}
+
+/* 情绪色浸染效果增强 */
+body[data-mood="happy"] .mood-bleed {
+    background: radial-gradient(ellipse at 30% 20%, #ffe4e1 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, #ffd4c4 0%, transparent 50%);
+}
+
+body[data-mood="sad"] .mood-bleed {
+    background: radial-gradient(ellipse at 30% 20%, #e0e8f0 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, #d0dce8 0%, transparent 50%);
+}
+
+body[data-mood="nostalgic"] .mood-bleed {
+    background: radial-gradient(ellipse at 30% 20%, #f0e6d6 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, #e8dcc8 0%, transparent 50%);
+}
+
+body[data-mood="hopeful"] .mood-bleed {
+    background: radial-gradient(ellipse at 30% 20%, #e0f0e0 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, #d0e8d0 0%, transparent 50%);
+}
+
+body[data-mood="calm"] .mood-bleed {
+    background: radial-gradient(ellipse at 30% 20%, #ece8e0 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, #e0dcd4 0%, transparent 50%);
+}
+
+/* ---------- 基础响应式（640px 断点） ---------- */
+@media (max-width: 640px) {
+    .stage {
+        padding: var(--space-lg);
+    }
+    
+    .compose-card {
+        padding: var(--space-lg);
+    }
+    
+    .hero-char {
+        font-size: 8rem;
+    }
+    
+    .action-buttons {
+        gap: var(--space-sm);
+    }
+    
+    .action-btn {
+        padding: 10px 16px;
+        font-size: 0.8rem;
+    }
+    
+    .history-drawer {
+        display: none;
+    }
+}

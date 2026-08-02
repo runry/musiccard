@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 音乐明信片</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gt-cream: #fbfaf9;
+            --gt-deep-brown: #3b352b;
+            --gt-warm-gray: #978365;
+            --gt-light-gold: #e1dccf;
+            --gt-gold: #cbc0aa;
+            --gt-paper-shadow: rgba(59, 53, 43, 0.12);
+            --font-serif: Fraunces, 'Noto Serif SC', ui-serif, Georgia, serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            height: 100%;
+            font-family: var(--font-serif);
+            background: #eae6db;
+            color: var(--gt-deep-brown);
+            overflow-x: hidden;
+        }
+        .app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .page {
+            width: 100%;
+            max-width: 420px;
+            display: none;
+            flex-direction: column;
+        }
+        .page.active { display: flex; }
+        .card {
+            background: var(--gt-cream);
+            border-radius: 32px;
+            padding: 36px 28px;
+            box-shadow: 0 24px 64px var(--gt-paper-shadow), 0 2px 8px rgba(59,53,43,0.06);
+            border: 1px solid var(--gt-light-gold);
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: 0.02em;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: var(--gt-warm-gray);
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 36px;
+            opacity: 0.8;
+        }
+        .section-title {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gt-warm-gray);
+            margin-bottom: 16px;
+        }
+        .text-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            border-bottom: 1px solid var(--gt-light-gold);
+            padding: 12px 0;
+            font-family: var(--font-serif);
+            font-size: 15px;
+            color: var(--gt-deep-brown);
+            outline: none;
+            resize: none;
+            min-height: 60px;
+            margin-bottom: 32px;
+        }
+        .text-input::placeholder { color: var(--gt-warm-gray); opacity: 0.5; font-style: italic; }
+        .text-input:focus { border-bottom-color: var(--gt-gold); }
+        .mood-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+        .mood-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid transparent;
+        }
+        .mood-item:hover { background: rgba(203, 192, 170, 0.15); }
+        .mood-item.selected { background: rgba(203, 192, 170, 0.2); border-color: var(--gt-light-gold); }
+        .mood-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            opacity: 0.7;
+            transition: all 0.25s ease;
+        }
+        .mood-item.selected .mood-dot { opacity: 1; transform: scale(1.2); }
+        .mood-happy .mood-dot { background: #C44536; }
+        .mood-hopeful .mood-dot { background: #4A7C59; }
+        .mood-calm .mood-dot { background: #D4A843; }
+        .mood-nostalgic .mood-dot { background: #C4956A; }
+        .mood-sad .mood-dot { background: #3D5A80; }
+        .mood-name { font-size: 15px; font-weight: 400; }
+        .mood-desc {
+            font-size: 12px;
+            color: var(--gt-warm-gray);
+            font-style: italic;
+            margin-left: auto;
+            opacity: 0;
+            transform: translateX(8px);
+            transition: all 0.25s ease;
+        }
+        .mood-item.selected .mood-desc { opacity: 0.7; transform: translateX(0); }
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 20px;
+            font-family: var(--font-serif);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .btn-primary { background: var(--gt-deep-brown); color: var(--gt-cream); }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(59,53,43,0.2); }
+        .btn-secondary { background: transparent; border: 1px solid var(--gt-light-gold); color: var(--gt-deep-brown); }
+        .btn-secondary:hover { background: rgba(203,192,170,0.15); }
+        .generating-center { text-align: center; padding: 48px 0; }
+        .wave-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 80px;
+            margin-bottom: 32px;
+        }
+        .wave-bar {
+            width: 4px;
+            border-radius: 2px;
+            background: var(--gt-gold);
+            animation: wave 1.4s ease-in-out infinite;
+        }
+        .wave-bar:nth-child(1) { height: 24px; animation-delay: 0s; }
+        .wave-bar:nth-child(2) { height: 40px; animation-delay: 0.15s; }
+        .wave-bar:nth-child(3) { height: 56px; animation-delay: 0.3s; }
+        .wave-bar:nth-child(4) { height: 40px; animation-delay: 0.45s; }
+        .wave-bar:nth-child(5) { height: 24px; animation-delay: 0.6s; }
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.5); opacity: 0.4; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+        .gen-title { font-size: 20px; font-weight: 400; margin-bottom: 8px; }
+        .gen-subtitle {
+            font-size: 13px;
+            color: var(--gt-warm-gray);
+            font-style: italic;
+            opacity: 0.7;
+            margin-bottom: 40px;
+        }
+        .steps { display: flex; align-items: center; justify-content: center; gap: 0; }
+        .step { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .step-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gt-light-gold);
+            transition: all 0.4s ease;
+        }
+        .step.active .step-dot { background: var(--gt-gold); }
+        .step.done .step-dot { background: var(--gt-deep-brown); }
+        .step-label { font-size: 11px; color: var(--gt-warm-gray); letter-spacing: 0.05em; }
+        .step.done .step-label, .step.active .step-label { color: var(--gt-deep-brown); }
+        .step-line {
+            width: 40px;
+            height: 1px;
+            background: var(--gt-light-gold);
+            margin-bottom: 20px;
+        }
+        .step-line.done { background: var(--gt-gold); }
+        .particles {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gt-gold);
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.2; }
+            50% { transform: translateY(-30px) translateX(10px); opacity: 0.5; }
+        }
+        .result-header { display: flex; align-items: center; margin-bottom: 20px; }
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--gt-deep-brown);
+            cursor: pointer;
+            padding: 8px;
+            margin-left: -8px;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        .back-btn:hover { opacity: 1; }
+        .result-title {
+            flex: 1;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            margin-right: 28px;
+        }
+        .postcard-cover {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+            background: var(--gt-light-gold);
+        }
+        .postcard-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .postcard-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 24px;
+            background: linear-gradient(transparent, rgba(59,53,43,0.4));
+        }
+        .postcard-words {
+            color: white;
+            font-size: 18px;
+            font-weight: 400;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+            font-style: italic;
+        }
+        .wuxing-stamp {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            font-weight: 500;
+            font-family: var(--font-serif);
+        }
+        .postcard-message {
+            font-size: 18px;
+            font-weight: 400;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .postcard-meta {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .meta-tag {
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            background: var(--gt-light-gold);
+            color: var(--gt-warm-gray);
+        }
+        .meta-tag.date { background: transparent; border: 1px dashed var(--gt-light-gold); }
+        .music-visualizer {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            border-radius: 24px;
+            background: rgba(203,192,170,0.1);
+            margin-bottom: 20px;
+            border: 1px solid var(--gt-light-gold);
+        }
+        .music-visualizer.playing .viz-bar { animation: vizPulse 0.6s ease-in-out infinite alternate; }
+        .viz-bar { width: 3px; background: var(--gt-gold); border-radius: 2px; height: 8px; }
+        @keyframes vizPulse {
+            0% { height: 8px; }
+            100% { height: var(--h, 24px); }
+        }
+        .player-section {
+            background: rgba(203,192,170,0.15);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .player-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gt-deep-brown);
+            color: var(--gt-cream);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .play-btn:hover { transform: scale(1.05); }
+        .track-info { flex: 1; }
+        .track-name { font-size: 15px; font-weight: 500; }
+        .track-desc { font-size: 12px; color: var(--gt-warm-gray); font-style: italic; margin-top: 2px; }
+        .volume-control { display: flex; align-items: center; gap: 10px; }
+        .volume-icon {
+            font-size: 16px;
+            color: var(--gt-warm-gray);
+            cursor: pointer;
+            width: 24px;
+            text-align: center;
+        }
+        .volume-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--gt-light-gold);
+            outline: none;
+        }
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gt-deep-brown);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .volume-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        .volume-value { font-size: 12px; color: var(--gt-warm-gray); width: 32px; text-align: right; }
+        .wuxing-knowledge {
+            font-size: 12px;
+            color: var(--gt-warm-gray);
+            line-height: 1.7;
+            text-align: center;
+            padding: 0 8px;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+        .action-buttons { display: flex; flex-direction: column; gap: 10px; }
+        .btn-row { display: flex; gap: 10px; }
+        .btn-row .btn { flex: 1; padding: 14px; font-size: 14px; }
+        @media (max-width: 640px) {
+            .app { padding: 16px; }
+            .card { padding: 28px 20px; border-radius: 28px; }
+            h1 { font-size: 24px; }
+        }
+        @media (min-width: 1024px) {
+            .app { padding: 48px; }
+            .page { max-width: 460px; }
+            .card { padding: 48px 36px; border-radius: 36px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="app">
+        <div class="page active" id="page-create">
+            <div class="card">
+                <h1>AI 音乐明信片</h1>
+                <p class="subtitle">写下你的心情，五音为你谱成旋律</p>
+                <div class="section-title">写下此刻的话语</div>
+                <textarea class="text-input" id="user-text" placeholder="在这里写下你想说的话..."></textarea>
+                <div class="section-title">选择你的心情</div>
+                <div class="mood-grid" id="mood-grid"></div>
+                <button class="btn btn-primary" id="btn-generate">开始创作</button>
+            </div>
+        </div>
+        <div class="page" id="page-generating">
+            <div class="card">
+                <div class="generating-center">
+                    <div class="wave-container">
+                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                    </div>
+                    <div class="gen-title">正在为你谱写旋律...</div>
+                    <div class="gen-subtitle" id="gen-status">五音引擎正在调律...</div>
+                    <div class="steps" id="steps"></div>
+                </div>
+            </div>
+        </div>
+        <div class="page" id="page-result">
+            <div class="card">
+                <div class="result-header">
+                    <button class="back-btn" id="btn-back">←</button>
+                    <div class="result-title">你的音乐明信片</div>
+                </div>
+                <div class="postcard-cover">
+                    <img class="postcard-img" id="result-img" src="" alt="明信片封面">
+                    <div class="wuxing-stamp" id="result-stamp"></div>
+                    <div class="postcard-overlay">
+                        <div class="postcard-words" id="result-words"></div>
+                    </div>
+                </div>
+                <div class="postcard-message">此刻的心情，寄给未来</div>
+                <div class="postcard-meta">
+                    <span class="meta-tag date" id="result-date"></span>
+                    <span class="meta-tag" id="result-mood"></span>
+                    <span class="meta-tag" id="result-wuxing"></span>
+                </div>
+                <div class="music-visualizer" id="visualizer"></div>
+                <div class="player-section">
+                    <div class="player-top">
+                        <button class="play-btn" id="btn-play">▶</button>
+                        <div class="track-info">
+                            <div class="track-name" id="track-name"></div>
+                            <div class="track-desc" id="track-desc"></div>
+                        </div>
+                    </div>
+                    <div class="volume-control">
+                        <span class="volume-icon" id="vol-icon">🔊</span>
+                        <input type="range" class="volume-slider" id="vol-slider" min="0" max="100" value="60">
+                        <span class="volume-value" id="vol-value">60%</span>
+                    </div>
+                </div>
+                <div class="wuxing-knowledge" id="wuxing-knowledge"></div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="btn-save">保存明信片</button>
+                    <div class="btn-row">
+                        <button class="btn btn-secondary" id="btn-share">分享给朋友</button>
+                        <button class="btn btn-secondary" id="btn-again">再写一张</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const wuxingData = {
+            happy: { name:'徵音·火', color:'#C44536', stamp:'徵', words:'喜气洋洋，心神舒畅', desc:'热烈欢快·五音疗愈',
+                knowledge:'徵音通心，传统认为有助于提振精神、舒畅情志，对应火行，入心脏',
+                notes:['G4','A4','B4','D5','E5'], tempo:120 },
+            hopeful: { name:'角音·木', color:'#4A7C59', stamp:'角', words:'生机勃勃，畅想未来', desc:'清新舒展·五音疗愈',
+                knowledge:'角音通肝，传统认为有助于疏肝解郁、升发气机，对应木行，入肝脏',
+                notes:['E4','G4','A4','B4','D5'], tempo:100 },
+            calm: { name:'宫音·土', color:'#D4A843', stamp:'宫', words:'厚德载物，心神安宁', desc:'温厚安和·五音疗愈',
+                knowledge:'宫音通脾，传统认为有助于健脾安神、稳定思绪，对应土行，入脾脏',
+                notes:['C4','D4','E4','G4','A4'], tempo:72 },
+            nostalgic: { name:'商音·金', color:'#C4956A', stamp:'商', words:'往事如烟，温暖长存', desc:'清远悠长·五音疗愈',
+                knowledge:'商音通肺，传统认为有助于调理气息、收敛心神，对应金行，入肺脏',
+                notes:['D4','E4','G4','A4','C5'], tempo:80 },
+            sad: { name:'羽音·水', color:'#3D5A80', stamp:'羽', words:'静水流深，安神定志', desc:'沉静幽深·五音疗愈',
+                knowledge:'羽音通肾，传统认为有助于宁心安神、滋养肾水，对应水行，入肾脏',
+                notes:['A3','C4','D4','E4','G4'], tempo:60 }
+        };
+        const ImageGenerator = {
+            apiKey: 'REPLACED_API_KEY',
+            model: 'agnes-image-2.1-flash',
+            getImagePrompt(mood) {
+                const watercolorBase = 'Soft dreamy watercolor painting, loose wet-on-wet technique, colors bleeding and blending naturally, visible watercolor paper texture, soft diffused edges, artistic painterly quality, NOT photorealistic, NOT photography, NOT digital art, hand-painted watercolor illustration, warm golden hour color cast, cream background tones, muted desaturated palette, generous white space, oriental zen poetic atmosphere, vintage postcard aesthetic, soft bokeh light spots, delicate translucent color layers, elegant minimalist composition';
+                const moodVariants = {
+                    happy: 'Subject: crimson autumn maple leaves drifting in golden sunlight, distant pavilion in soft watercolor wash, warm light rays, fallen leaves, Colors: warm vermillion and crimson reds blending into gold and amber, cream paper through translucent washes, Mood: radiant warmth and gentle joy, Technique: loose expressive brushstrokes, wet-into-wet reds bleeding into golds',
+                    hopeful: 'Subject: tender spring bamboo shoots emerging, soft morning mist in pale washes, new green leaves, winding path in fog, dewdrops, Colors: soft sage and pine greens blending into warm cream and pale gold, Mood: fresh hope and renewal, Technique: very wet pale washes for mist, dry brush for bamboo',
+                    calm: 'Subject: single elegant lotus on still water, distant mountains in soft blue-gray and gold washes, water reflections, vast sky, Colors: warm ochre and gold washes, cream paper, soft warm browns, pale blue-gray mountains warmed by gold, Mood: deep zen tranquility, Technique: smooth horizontal washes for water, graduated wet layers for mountains',
+                    nostalgic: 'Subject: old handwritten letter in faded cream washes, dried pressed flower in amber tones, soft window light, out-of-focus old town, Colors: warm sepia and amber browns, faded rose tones, cream paper, faded gold, Mood: tender nostalgia and bittersweet memory, Technique: muted faded layers, soft blurred edges like aged memory',
+                    sad: 'Subject: gentle rain on river in soft blue-gray washes, small paper lantern glowing warm gold, weeping willow branches, diffused moon, Colors: muted indigo and slate blue warmed by gold undertones, warm gold lantern glow, cream paper, Mood: gentle melancholic beauty and quiet contemplation, Technique: very wet soft washes for rain, gold lantern as warm focal point'
+                };
+                const prohibitions = ', NO photorealism, NO photography, NO sharp details, NO hard edges, NO crisp lines, NO digital art, NO 3D, NO bright saturated colors, NO harsh contrast, NO black outlines, NO text, NO watermark, NO people, NO faces, NO modern objects, NO cold harsh blue, NO collage, NO panels';
+                return watercolorBase + ', ' + (moodVariants[mood] || moodVariants.calm) + prohibitions;
+            },
+            async generateImage(mood) {
+                try {
+                    const prompt = this.getImagePrompt(mood);
+                    const endpoints = ['https://apihub.agnes-ai.cn/v1/images/generations','https://apihub.agnes-ai.com/v1/images/generations'];
+                    let lastError = null;
+                    for (const endpoint of endpoints) {
+                        try {
+                            const response = await fetch(endpoint, {
+                                method: 'POST',
+                                headers: {'Content-Type':'application/json','Authorization':'Bearer '+this.apiKey},
+                                body: JSON.stringify({model:this.model,prompt:prompt,size:'1024x1024',n:1})
+                            });
+                            if (!response.ok) { lastError = new Error('API '+response.status); continue; }
+                            const data = await response.json();
+                            if (data.data?.[0]?.url) return data.data[0].url;
+                            if (data.data?.[0]?.b64_json) return 'data:image/png;base64,'+data.data[0].b64_json;
+                            lastError = new Error('Invalid response');
+                        } catch(e) { lastError = e; continue; }
+                    }
+                    throw lastError;
+                } catch(error) {
+                    console.warn('API失败，使用Canvas回退:', error);
+                    return this.generateCanvasFallback(mood);
+                }
+            },
+            generateCanvasFallback(mood) {
+                const c = document.createElement('canvas'); c.width=1024; c.height=1024;
+                const ctx = c.getContext('2d');
+                const p = {happy:['#FFE4B5','#FFB347','#E8A838','#C44536'],hopeful:['#E8F5E9','#A5D6A7','#66BB6A','#4A7C59'],calm:['#FFFDE7','#FFF9C4','#F0E68C','#D4A843'],nostalgic:['#F5EDE0','#DCC4A0','#C4956A','#8B6B4A'],sad:['#E8EDF5','#B8C5D6','#8BA4C4','#3D5A80']}[mood];
+                const g = ctx.createLinearGradient(0,0,1024,1024);
+                g.addColorStop(0,p[0]);g.addColorStop(0.4,p[1]);g.addColorStop(0.7,p[2]);g.addColorStop(1,p[3]);
+                ctx.fillStyle=g; ctx.fillRect(0,0,1024,1024);
+                for(let i=0;i<200;i++){ctx.beginPath();ctx.arc(Math.random()*1024,Math.random()*1024,Math.random()*60+10,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,'+Math.random()*0.06+')';ctx.fill();}
+                return c.toDataURL('image/jpeg',0.9);
+            }
+        };
+        const MusicEngine = {
+            audioCtx:null, masterGain:null, isPlaying:false, currentMood:null,
+            init() {
+                this.audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+                this.masterGain = this.audioCtx.createGain();
+                this.masterGain.connect(this.audioCtx.destination);
+                this.setVolume(parseInt(localStorage.getItem('music_volume')||'60'));
+            },
+            setVolume(v) { if(this.masterGain) this.masterGain.gain.value=(v/100)*0.3; localStorage.setItem('music_volume',v); },
+            noteFreq(n) { const m={'C4':261.63,'D4':293.66,'E4':329.63,'G4':392,'A4':440,'B4':493.88,'C5':523.25,'D5':587.33,'E5':659.25,'A3':220}; return m[n]||440; },
+            playNote(note,dur,del) {
+                const o=this.audioCtx.createOscillator(),g=this.audioCtx.createGain();
+                o.type='sine'; o.frequency.value=this.noteFreq(note);
+                const t=this.audioCtx.currentTime+del;
+                g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.15,t+0.05); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+                o.connect(g); g.connect(this.masterGain); o.start(t); o.stop(t+dur);
+            },
+            generateMelody(mood) {
+                this.currentMood=wuxingData[mood];
+                if(!this.audioCtx) this.init();
+                const notes=this.currentMood.notes, bd=60/this.currentMood.tempo, pat=[];
+                for(let i=0;i<16;i++) pat.push({note:notes[Math.floor(Math.random()*notes.length)],dur:bd*(Math.random()>0.5?1:0.5)});
+                return pat;
+            },
+            play(mood) {
+                if(!this.audioCtx) this.init();
+                if(this.audioCtx.state==='suspended') this.audioCtx.resume();
+                this.isPlaying=true;
+                const mel=this.generateMelody(mood);
+                const loop=()=>{
+                    if(!this.isPlaying) return;
+                    let off=0;
+                    mel.forEach(n=>{this.playNote(n.note,n.dur*0.9,off);off+=n.dur;});
+                    setTimeout(loop,off*1000);
+                };
+                loop();
+            },
+            stop(){this.isPlaying=false;}
+        };
+        const App = {
+            selectedMood:'calm', isGenerating:false, currentImgUrl:null,
+            init() {
+                this.createParticles(); this.renderMoodGrid(); this.renderSteps(); this.initVisualizer(); this.bindEvents();
+                const sv=parseInt(localStorage.getItem('music_volume')||'60');
+                document.getElementById('vol-slider').value=sv; document.getElementById('vol-value').textContent=sv+'%';
+                this.updateVolIcon(sv);
+            },
+            createParticles() {
+                const c=document.getElementById('particles');
+                for(let i=0;i<12;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';p.style.animationDelay=Math.random()*6+'s';p.style.animationDuration=(4+Math.random()*4)+'s';const s=2+Math.random()*4;p.style.width=s+'px';p.style.height=s+'px';c.appendChild(p);}
+            },
+            renderMoodGrid() {
+                const g=document.getElementById('mood-grid');
+                const moods=[{key:'calm',name:'平静安和',desc:'宫音·土'},{key:'happy',name:'快乐热烈',desc:'徵音·火'},{key:'hopeful',name:'期待升发',desc:'角音·木'},{key:'nostalgic',name:'怀旧清远',desc:'商音·金'},{key:'sad',name:'忧伤沉静',desc:'羽音·水'}];
+                g.innerHTML=moods.map(m=>'<div class="mood-item mood-'+m.key+' '+(m.key===this.selectedMood?'selected':'')+'" data-mood="'+m.key+'"><div class="mood-dot"></div><span class="mood-name">'+m.name+'</span><span class="mood-desc">'+m.desc+'</span></div>').join('');
+                g.querySelectorAll('.mood-item').forEach(el=>{el.addEventListener('click',()=>{this.selectedMood=el.dataset.mood;g.querySelectorAll('.mood-item').forEach(e=>e.classList.remove('selected'));el.classList.add('selected');});});
+            },
+            renderSteps() {
+                document.getElementById('steps').innerHTML=['构思','谱曲','聆听'].map((l,i)=>'<div class="step" data-step="'+i+'"><div class="step-dot"></div><div class="step-label">'+l+'</div></div>'+(i<2?'<div class="step-line"></div>':'')).join('');
+            },
+            initVisualizer() {
+                const v=document.getElementById('visualizer');
+                for(let i=0;i<20;i++){const b=document.createElement('div');b.className='viz-bar';b.style.setProperty('--h',(10+Math.random()*30)+'px');b.style.animationDelay=(Math.random()*0.6)+'s';v.appendChild(b);}
+            },
+            updateVolIcon(v){document.getElementById('vol-icon').textContent=v===0?'🔇':v<50?'🔉':'🔊';},
+            async startGeneration() {
+                this.isGenerating=true;
+                document.getElementById('page-create').classList.remove('active');
+                document.getElementById('page-generating').classList.add('active');
+                const steps=document.querySelectorAll('.step'), lines=document.querySelectorAll('.step-line');
+                const statuses=['五音引擎谱旋律中...','水彩画师绘制封面...','正在完成最后润色...'];
+                const us=(i,s)=>{steps.forEach((st,j)=>{st.classList.remove('active','done');if(j<i)st.classList.add('done');else if(j===i)st.classList.add('active');});lines.forEach((l,j)=>{l.classList.toggle('done',j<i);});document.getElementById('gen-status').textContent=s;};
+                us(0,statuses[0]); await new Promise(r=>setTimeout(r,800));
+                const img=await ImageGenerator.generateImage(this.selectedMood); this.currentImgUrl=img;
+                us(1,statuses[1]); await new Promise(r=>setTimeout(r,800));
+                us(2,statuses[2]); await new Promise(r=>setTimeout(r,900));
+                this.showResult(img);
+            },
+            showResult(imgUrl) {
+                this.isGenerating=false;
+                const d=wuxingData[this.selectedMood];
+                document.getElementById('page-generating').classList.remove('active');
+                document.getElementById('page-result').classList.add('active');
+                const img=document.getElementById('result-img');
+                img.style.opacity='0'; img.onload=()=>{img.style.transition='opacity 0.8s ease';img.style.opacity='1';};
+                img.src=imgUrl;
+                document.getElementById('result-stamp').textContent=d.stamp; document.getElementById('result-stamp').style.background=d.color;
+                document.getElementById('result-words').textContent=d.words;
+                document.getElementById('result-date').textContent=new Date().toLocaleDateString('zh-CN').replace(/\//g,'.');
+                document.getElementById('result-mood').textContent={happy:'快乐',hopeful:'期待',calm:'平静',nostalgic:'怀旧',sad:'忧伤'}[this.selectedMood];
+                document.getElementById('result-wuxing').textContent=d.name;
+                document.getElementById('track-name').textContent=d.name; document.getElementById('track-desc').textContent=d.desc;
+                document.getElementById('wuxing-knowledge').textContent=d.knowledge;
+                MusicEngine.play(this.selectedMood);
+                document.getElementById('btn-play').textContent='⏸';
+                document.getElementById('visualizer').classList.add('playing');
+            },
+            bindEvents() {
+                document.getElementById('btn-generate').addEventListener('click',()=>{if(!this.isGenerating)this.startGeneration();});
+                document.getElementById('btn-back').addEventListener('click',()=>{MusicEngine.stop();document.getElementById('page-result').classList.remove('active');document.getElementById('page-create').classList.add('active');document.getElementById('visualizer').classList.remove('playing');});
+                document.getElementById('btn-play').addEventListener('click',()=>{if(MusicEngine.isPlaying){MusicEngine.stop();document.getElementById('btn-play').textContent='▶';document.getElementById('visualizer').classList.remove('playing');}else{MusicEngine.play(this.selectedMood);document.getElementById('btn-play').textContent='⏸';document.getElementById('visualizer').classList.add('playing');}});
+                document.getElementById('vol-slider').addEventListener('input',e=>{const v=parseInt(e.target.value);MusicEngine.setVolume(v);document.getElementById('vol-value').textContent=v+'%';this.updateVolIcon(v);});
+                document.getElementById('btn-save').addEventListener('click',()=>{alert('提示：长按图片可保存到相册，或右键选择「图片另存为」');});
+                document.getElementById('btn-share').addEventListener('click',()=>{const t='「'+wuxingData[this.selectedMood].words+'」— 我的AI音乐明信片，五音疗愈，此刻心情寄给未来。';if(navigator.share){navigator.share({title:'AI音乐明信片',text:t}).catch(()=>{});}else{navigator.clipboard.writeText(t).then(()=>alert('已复制分享文案到剪贴板'));}});
+                document.getElementById('btn-again').addEventListener('click',()=>{MusicEngine.stop();document.getElementById('page-result').classList.remove('active');document.getElementById('page-create').classList.add('active');document.getElementById('visualizer').classList.remove('playing');document.getElementById('user-text').value='';});
+            }
+        };
+        document.addEventListener('DOMContentLoaded',()=>App.init());
+    </script>
+</body>
+</html>
