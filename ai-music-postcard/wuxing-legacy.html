@@ -485,8 +485,7 @@
                 notes:['A3','C4','D4','E4','G4'], tempo:60 }
         };
         const ImageGenerator = {
-            apiKey: 'REPLACED_API_KEY',
-            model: 'agnes-image-2.1-flash',
+            // API 密钥由后端管理，前端通过代理接口调用，不直接暴露密钥
             getImagePrompt(mood) {
                 const watercolorBase = 'Soft dreamy watercolor painting, loose wet-on-wet technique, colors bleeding and blending naturally, visible watercolor paper texture, soft diffused edges, artistic painterly quality, NOT photorealistic, NOT photography, NOT digital art, hand-painted watercolor illustration, warm golden hour color cast, cream background tones, muted desaturated palette, generous white space, oriental zen poetic atmosphere, vintage postcard aesthetic, soft bokeh light spots, delicate translucent color layers, elegant minimalist composition';
                 const moodVariants = {
@@ -501,24 +500,19 @@
             },
             async generateImage(mood) {
                 try {
-                    const prompt = this.getImagePrompt(mood);
-                    const endpoints = ['https://apihub.agnes-ai.cn/v1/images/generations','https://apihub.agnes-ai.com/v1/images/generations'];
-                    let lastError = null;
-                    for (const endpoint of endpoints) {
-                        try {
-                            const response = await fetch(endpoint, {
-                                method: 'POST',
-                                headers: {'Content-Type':'application/json','Authorization':'Bearer '+this.apiKey},
-                                body: JSON.stringify({model:this.model,prompt:prompt,size:'1024x1024',n:1})
-                            });
-                            if (!response.ok) { lastError = new Error('API '+response.status); continue; }
-                            const data = await response.json();
-                            if (data.data?.[0]?.url) return data.data[0].url;
-                            if (data.data?.[0]?.b64_json) return 'data:image/png;base64,'+data.data[0].b64_json;
-                            lastError = new Error('Invalid response');
-                        } catch(e) { lastError = e; continue; }
+                    // 通过后端代理调用 Agnes API，密钥不暴露到前端
+                    const response = await fetch('/api/generate-image', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ mood })
+                    });
+                    if (!response.ok) {
+                        const errData = await response.json().catch(() => ({}));
+                        throw new Error(errData.error || 'API ' + response.status);
                     }
-                    throw lastError;
+                    const data = await response.json();
+                    if (data.success && data.imageUrl) return data.imageUrl;
+                    throw new Error('Invalid response from backend');
                 } catch(error) {
                     console.warn('API失败，使用Canvas回退:', error);
                     return this.generateCanvasFallback(mood);

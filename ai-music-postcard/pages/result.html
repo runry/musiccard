@@ -4,294 +4,971 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>你的音乐明信片</title>
-    <style id="theme-vars">
-:root {
-  --background: #fbfaf9;
-  --foreground: #3b352b;
-  --card: #fbfaf9;
-  --card-foreground: #3b352b;
-  --popover: #fbfaf9;
-  --popover-foreground: #3b352b;
-  --primary: #3b352b;
-  --primary-foreground: #fbfaf9;
-  --secondary: #9b965f;
-  --secondary-foreground: #fbfaf9;
-  --muted: #eae6db;
-  --muted-foreground: #978365;
-  --accent: #cbc0aa;
-  --accent-foreground: #574d42;
-  --destructive: #ef4444;
-  --destructive-foreground: #fafafa;
-  --border: #e1dccf;
-  --input: #eae6db;
-  --ring: #3b352b;
-  --chart-1: #d6d5c2;
-  --chart-2: #5e4545;
-  --chart-3: #b0b3a2;
-  --chart-4: #9b965f;
-  --chart-5: #f79b45;
-  --radius: 32px;
-  --radius-sm: 16px;
-  --radius-md: 24px;
-  --radius-lg: 32px;
-  --radius-xl: 40px;
-  --spacing: 4.8px;
-  --font-sans: Fraunces, ui-serif, serif;
-  --font-serif: Fraunces, ui-serif, serif;
-  --font-mono: monospace;
-}
-
-.dark {
-  --background: #060201;
-  --foreground: #e3dfd6;
-  --card: #060201;
-  --card-foreground: #e3dfd6;
-  --popover: #060201;
-  --popover-foreground: #e3dfd6;
-  --primary: #e3dfd6;
-  --primary-foreground: #060201;
-  --secondary: #605039;
-  --secondary-foreground: #e3dfd6;
-  --muted: #3b342b;
-  --muted-foreground: #a89c8a;
-  --accent: #806a4d;
-  --accent-foreground: #e3dfd6;
-  --destructive: #ef4444;
-  --destructive-foreground: #fafafa;
-  --border: #2d2b26;
-  --input: #3b342b;
-  --ring: #cbb99f;
-  --chart-1: #b39d80;
-  --chart-2: #7a5f52;
-  --chart-3: #f2e1ca;
-  --chart-4: #8c7773;
-  --chart-5: #e65c33;
-}
-    </style>
+    <link rel="stylesheet" href="theme.css">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
-    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
     <style type="text/tailwindcss">
   @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
     --color-card-foreground: var(--card-foreground);
-    --color-popover: var(--popover);
-    --color-popover-foreground: var(--popover-foreground);
     --color-primary: var(--primary);
     --color-primary-foreground: var(--primary-foreground);
     --color-secondary: var(--secondary);
-    --color-secondary-foreground: var(--secondary-foreground);
     --color-muted: var(--muted);
     --color-muted-foreground: var(--muted-foreground);
     --color-accent: var(--accent);
     --color-accent-foreground: var(--accent-foreground);
-    --color-destructive: var(--destructive);
-    --color-destructive-foreground: var(--destructive-foreground);
     --color-border: var(--border);
-    --color-input: var(--input);
-    --color-ring: var(--ring);
     --color-chart-1: var(--chart-1);
     --color-chart-2: var(--chart-2);
     --color-chart-3: var(--chart-3);
     --color-chart-4: var(--chart-4);
     --color-chart-5: var(--chart-5);
-    --radius-sm: var(--radius-sm);
-    --radius-md: var(--radius-md);
-    --radius-lg: var(--radius-lg);
-    --radius-xl: var(--radius-xl);
   }
   @layer base {
     body { background: var(--background); color: var(--foreground); }
-    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
-    th { @apply whitespace-nowrap; }
   }
-    </style>
-    <style id="semantic-token-fallback">
-      .bg-background { background-color: var(--background); }
-      .text-background { color: var(--background); }
-      .border-background { border-color: var(--background); }
-      .ring-background { --tw-ring-color: var(--background); }
-      .bg-foreground { background-color: var(--foreground); }
-      .text-foreground { color: var(--foreground); }
-      .border-foreground { border-color: var(--foreground); }
-      .ring-foreground { --tw-ring-color: var(--foreground); }
-      .bg-card { background-color: var(--card); }
-      .text-card { color: var(--card); }
-      .border-card { border-color: var(--card); }
-      .ring-card { --tw-ring-color: var(--card); }
-      .bg-card-foreground { background-color: var(--card-foreground); }
-      .text-card-foreground { color: var(--card-foreground); }
-      .border-card-foreground { border-color: var(--card-foreground); }
-      .ring-card-foreground { --tw-ring-color: var(--card-foreground); }
-      .bg-popover { background-color: var(--popover); }
-      .text-popover { color: var(--popover); }
-      .border-popover { border-color: var(--popover); }
-      .ring-popover { --tw-ring-color: var(--popover); }
-      .bg-popover-foreground { background-color: var(--popover-foreground); }
-      .text-popover-foreground { color: var(--popover-foreground); }
-      .border-popover-foreground { border-color: var(--popover-foreground); }
-      .ring-popover-foreground { --tw-ring-color: var(--popover-foreground); }
-      .bg-primary { background-color: var(--primary); }
-      .text-primary { color: var(--primary); }
-      .border-primary { border-color: var(--primary); }
-      .ring-primary { --tw-ring-color: var(--primary); }
-      .bg-primary-foreground { background-color: var(--primary-foreground); }
-      .text-primary-foreground { color: var(--primary-foreground); }
-      .border-primary-foreground { border-color: var(--primary-foreground); }
-      .ring-primary-foreground { --tw-ring-color: var(--primary-foreground); }
-      .bg-secondary { background-color: var(--secondary); }
-      .text-secondary { color: var(--secondary); }
-      .border-secondary { border-color: var(--secondary); }
-      .ring-secondary { --tw-ring-color: var(--secondary); }
-      .bg-secondary-foreground { background-color: var(--secondary-foreground); }
-      .text-secondary-foreground { color: var(--secondary-foreground); }
-      .border-secondary-foreground { border-color: var(--secondary-foreground); }
-      .ring-secondary-foreground { --tw-ring-color: var(--secondary-foreground); }
-      .bg-muted { background-color: var(--muted); }
-      .text-muted { color: var(--muted); }
-      .border-muted { border-color: var(--muted); }
-      .ring-muted { --tw-ring-color: var(--muted); }
-      .bg-muted-foreground { background-color: var(--muted-foreground); }
-      .text-muted-foreground { color: var(--muted-foreground); }
-      .border-muted-foreground { border-color: var(--muted-foreground); }
-      .ring-muted-foreground { --tw-ring-color: var(--muted-foreground); }
-      .bg-accent { background-color: var(--accent); }
-      .text-accent { color: var(--accent); }
-      .border-accent { border-color: var(--accent); }
-      .ring-accent { --tw-ring-color: var(--accent); }
-      .bg-accent-foreground { background-color: var(--accent-foreground); }
-      .text-accent-foreground { color: var(--accent-foreground); }
-      .border-accent-foreground { border-color: var(--accent-foreground); }
-      .ring-accent-foreground { --tw-ring-color: var(--accent-foreground); }
-      .bg-destructive { background-color: var(--destructive); }
-      .text-destructive { color: var(--destructive); }
-      .border-destructive { border-color: var(--destructive); }
-      .ring-destructive { --tw-ring-color: var(--destructive); }
-      .bg-destructive-foreground { background-color: var(--destructive-foreground); }
-      .text-destructive-foreground { color: var(--destructive-foreground); }
-      .border-destructive-foreground { border-color: var(--destructive-foreground); }
-      .ring-destructive-foreground { --tw-ring-color: var(--destructive-foreground); }
-      .bg-border { background-color: var(--border); }
-      .text-border { color: var(--border); }
-      .border-border { border-color: var(--border); }
-      .ring-border { --tw-ring-color: var(--border); }
-      .bg-input { background-color: var(--input); }
-      .text-input { color: var(--input); }
-      .border-input { border-color: var(--input); }
-      .ring-input { --tw-ring-color: var(--input); }
-      .bg-ring { background-color: var(--ring); }
-      .text-ring { color: var(--ring); }
-      .border-ring { border-color: var(--ring); }
-      .ring-ring { --tw-ring-color: var(--ring); }
-      .bg-chart-1 { background-color: var(--chart-1); }
-      .text-chart-1 { color: var(--chart-1); }
-      .border-chart-1 { border-color: var(--chart-1); }
-      .ring-chart-1 { --tw-ring-color: var(--chart-1); }
-      .bg-chart-2 { background-color: var(--chart-2); }
-      .text-chart-2 { color: var(--chart-2); }
-      .border-chart-2 { border-color: var(--chart-2); }
-      .ring-chart-2 { --tw-ring-color: var(--chart-2); }
-      .bg-chart-3 { background-color: var(--chart-3); }
-      .text-chart-3 { color: var(--chart-3); }
-      .border-chart-3 { border-color: var(--chart-3); }
-      .ring-chart-3 { --tw-ring-color: var(--chart-3); }
-      .bg-chart-4 { background-color: var(--chart-4); }
-      .text-chart-4 { color: var(--chart-4); }
-      .border-chart-4 { border-color: var(--chart-4); }
-      .ring-chart-4 { --tw-ring-color: var(--chart-4); }
-      .bg-chart-5 { background-color: var(--chart-5); }
-      .text-chart-5 { color: var(--chart-5); }
-      .border-chart-5 { border-color: var(--chart-5); }
-      .ring-chart-5 { --tw-ring-color: var(--chart-5); }
-    </style>
-    <style>
-      .no-scrollbar::-webkit-scrollbar { display: none; }
-      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      [data-icon] {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        -webkit-mask-size: contain;
-        mask-size: contain;
-        -webkit-mask-repeat: no-repeat;
-        mask-repeat: no-repeat;
-        -webkit-mask-position: center;
-        mask-position: center;
-        background-color: currentColor;
-      }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
 </head>
 <body class="min-h-screen antialiased bg-background text-foreground">
-    <main class="min-h-screen flex flex-col px-6 py-6 max-w-[420px] mx-auto">
-        <header class="flex items-center mb-6">
-            <button id="back-create" data-dom-id="back-create" class="p-2 -ml-2 text-foreground/60 hover:text-foreground transition-colors">
-                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    <div class="page-shell">
+        <!-- Top Navigation Bar -->
+        <header class="nav-bar">
+            <button id="back-create" class="nav-back" aria-label="返回">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
             </button>
-            <h1 class="flex-1 text-center text-base font-medium pr-8">你的音乐明信片</h1>
+            <h1 class="nav-title">你的音乐明信片</h1>
+            <span class="nav-spacer" aria-hidden="true"></span>
         </header>
 
-        <div class="space-y-5 flex-1">
-            <div class="postcard-cover grain relative rounded-[28px] overflow-hidden aspect-square border border-border shadow-sm">
-                <div class="absolute inset-0 flex items-center justify-center">
-                    <span class="text-3xl font-semibold italic text-primary-foreground/90">AI 音乐明信片</span>
-                </div>
-                <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-primary/60 to-transparent">
-                    <p class="text-primary-foreground text-lg font-light italic leading-relaxed">在这个安静的下午，想起了远方的你...</p>
-                </div>
+        <!-- Main Postcard Card -->
+        <section class="postcard-card" aria-label="音乐明信片" id="postcardCard">
+            <div class="postcard-badge" id="postcardBadge">
+                <span class="badge-char">宫</span>
             </div>
-
-            <div class="bg-card border border-border rounded-2xl p-4">
-                <div class="flex items-center gap-4 mb-4">
-                    <button class="play-btn w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center">
-                        <i data-lucide="play" class="w-5 h-5 fill-current"></i>
-                    </button>
-                    <div class="flex-1 min-w-0">
-                        <div class="text-sm font-medium text-foreground">你的旋律 No.1</div>
-                        <div class="text-xs text-muted-foreground font-light italic">AI 创作</div>
-                    </div>
-                    <div class="text-xs text-muted-foreground font-mono">2:34</div>
-                </div>
-                <div class="h-0.5 bg-muted rounded-full overflow-hidden">
-                    <div class="h-full w-1/3 bg-secondary rounded-full"></div>
-                </div>
+            <div class="postcard-illustration" id="postcardIllustration">
+                <!-- AI生成的图片或Canvas回退 -->
+                <img id="postcardImage" class="postcard-img" src="" alt="明信片插画" style="display:none">
+                <canvas id="postcardCanvas" class="postcard-canvas" style="display:none" width="360" height="240"></canvas>
+                <span class="postcard-watermark" id="postcardWatermark">五音疗愈</span>
             </div>
+            <div class="postcard-foot">
+                <p class="postcard-phrase" id="postcardPhrase">厚德载物，心神安宁</p>
+            </div>
+        </section>
 
-            <div class="flex gap-3">
-                <button class="flex-1 h-12 rounded-full border border-border bg-card text-foreground text-sm font-medium hover:bg-muted transition-colors flex items-center justify-center gap-2">
-                    <i data-lucide="share-2" class="w-4 h-4"></i>
-                    分享给朋友
+        <!-- Message Section -->
+        <section class="message-section">
+            <p class="message-lead" id="userTextDisplay">此刻的心情，寄给未来</p>
+            <div class="tag-row">
+                <span class="tag tag-date" id="tagDate">2026.8.3</span>
+                <span class="tag tag-filled" id="tagMood">平静</span>
+                <span class="tag tag-filled" id="tagElement">宫音·土</span>
+            </div>
+        </section>
+
+        <!-- Audio Waveform Visualization -->
+        <section class="waveform-card" aria-label="音频波形">
+            <div class="waveform-bars" id="waveformBars"></div>
+        </section>
+
+        <!-- Music Track Detail Card -->
+        <section class="track-card" aria-label="曲目详情">
+            <div class="track-head">
+                <button class="track-play" id="trackPlay" aria-label="播放">
+                    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="6" y="5" width="4" height="14" rx="1"/>
+                        <rect x="14" y="5" width="4" height="14" rx="1"/>
+                    </svg>
+                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
                 </button>
-                <button class="flex-1 h-12 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
-                    <i data-lucide="download" class="w-4 h-4"></i>
-                    保存明信片
-                </button>
+                <div class="track-info">
+                    <h2 class="track-title" id="trackTitle">宫音·土</h2>
+                    <p class="track-subtitle" id="trackSubtitle">温厚安和·五音疗愈</p>
+                </div>
             </div>
-
-            <button id="new-postcard" data-dom-id="new-postcard" class="w-full h-11 text-sm text-muted-foreground hover:text-foreground transition-colors font-light">
-                再写一张
-            </button>
-        </div>
-
-        <div class="pt-6 text-center">
-            <p class="text-xs font-light italic text-muted-foreground mb-3">已生成 1,247 张音乐明信片</p>
-            <div class="flex justify-center -space-x-2">
-                <div class="w-8 h-8 rounded-full bg-accent/80 border-2 border-background"></div>
-                <div class="w-8 h-8 rounded-full bg-secondary/80 border-2 border-background"></div>
-                <div class="w-8 h-8 rounded-full bg-muted border-2 border-background"></div>
+            <div class="volume-row">
+                <svg class="volume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+                <div class="volume-track" id="volumeTrack">
+                    <div class="volume-fill" id="volumeFill"></div>
+                    <div class="volume-knob" id="volumeKnob"></div>
+                </div>
+                <span class="volume-label" id="volumeLabel">60%</span>
             </div>
-        </div>
-    </main>
-    <script>lucide.createIcons();</script>
+            <p class="track-desc" id="trackDesc">宫音通脾，传统认为有助于健脾安神、稳定思绪，对应土行，入脾脏</p>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="actions">
+            <button class="btn-primary" id="savePostcard">保存明信片</button>
+            <div class="btn-row">
+                <button class="btn-secondary" id="sharePostcard">分享给朋友</button>
+                <button id="new-postcard" class="btn-secondary">再写一张</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Hidden canvas for high-res postcard export -->
+    <canvas id="exportCanvas" style="display:none" width="720" height="960"></canvas>
+
+    <script>
+    (function () {
+        // ===== 读取 localStorage / sessionStorage 数据 =====
+        const selectedMood = localStorage.getItem('selectedMood') || 'soft';
+        const userText = localStorage.getItem('userText') || '';
+        const imageSource = localStorage.getItem('imageSource') || 'localStorage';
+        let generatedImageUrl = '';
+        try {
+            if (imageSource === 'sessionStorage') {
+                generatedImageUrl = sessionStorage.getItem('generatedImageB64') || '';
+                console.log('[结果页] 从 sessionStorage 读取图片，大小:', (generatedImageUrl.length / 1024).toFixed(1), 'KB');
+            }
+            if (!generatedImageUrl) {
+                generatedImageUrl = localStorage.getItem('generatedImageUrl') || '';
+            }
+        } catch (e) {
+            console.warn('[结果页] 读取图片失败', e.message);
+            generatedImageUrl = '';
+        }
+        let wuxingData = null;
+        try {
+            wuxingData = JSON.parse(localStorage.getItem('wuxingData'));
+        } catch (e) {}
+
+        // ===== 默认五音数据（API 回退） =====
+        const defaultWuxing = {
+            soft: { name: '宫音·土', stamp: '宫', color: '#D4A843', words: '厚德载物，心神安宁', desc: '温厚安和·五音疗愈', knowledge: '宫音通脾，传统认为有助于健脾安神、稳定思绪，对应土行，入脾脏', notes: ['C4','D4','E4','G4','A4'], tempo: 72 },
+            electronic: { name: '徵音·火', stamp: '徵', color: '#C44536', words: '喜气洋洋，心神舒畅', desc: '热烈欢快·五音疗愈', knowledge: '徵音通心，传统认为有助于提振精神、舒畅情志，对应火行，入心脏', notes: ['G4','A4','B4','D5','E5'], tempo: 120 },
+            classical: { name: '商音·金', stamp: '商', color: '#C4956A', words: '往事如烟，温暖长存', desc: '清远悠长·五音疗愈', knowledge: '商音通肺，传统认为有助于调理气息、收敛心神，对应金行，入肺脏', notes: ['D4','E4','G4','A4','C5'], tempo: 80 },
+            dream: { name: '羽音·水', stamp: '羽', color: '#3D5A80', words: '静水流深，安神定志', desc: '沉静幽深·五音疗愈', knowledge: '羽音通肾，传统认为有助于宁心安神、滋养肾水，对应水行，入肾脏', notes: ['A3','C4','D4','E4','G4'], tempo: 60 }
+        };
+        const moodNames = { soft: '柔和治愈', electronic: '电子律动', classical: '古典优雅', dream: '梦幻氛围' };
+
+        const moodData = wuxingData && wuxingData.name ? wuxingData : (defaultWuxing[selectedMood] || defaultWuxing.soft);
+
+        // ===== 音符频率映射 =====
+        const noteFreq = {
+            'A3': 220, 'C4': 261.63, 'D4': 293.66, 'E4': 329.63,
+            'G4': 392, 'A4': 440, 'B4': 493.88, 'C5': 523.25, 'D5': 587.33, 'E5': 659.25
+        };
+
+        // ===== 更新页面内容 =====
+        document.getElementById('postcardBadge').querySelector('.badge-char').textContent = moodData.stamp;
+        document.getElementById('postcardBadge').style.background = moodData.color;
+        document.getElementById('postcardBadge').style.boxShadow = '0 6px 18px ' + moodData.color + '66';
+        document.getElementById('postcardPhrase').textContent = moodData.words;
+        document.getElementById('trackTitle').textContent = moodData.name;
+        document.getElementById('trackSubtitle').textContent = moodData.desc;
+        document.getElementById('trackDesc').textContent = moodData.knowledge;
+        document.getElementById('tagMood').textContent = moodNames[selectedMood] || '平静';
+        document.getElementById('tagElement').textContent = moodData.name;
+
+        if (userText) {
+            document.getElementById('userTextDisplay').textContent = userText;
+        } else {
+            document.getElementById('userTextDisplay').textContent = '此刻的心情，寄给未来';
+        }
+
+        // 日期
+        const now = new Date();
+        document.getElementById('tagDate').textContent = now.getFullYear() + '.' + (now.getMonth()+1) + '.' + now.getDate();
+
+        // ===== 图片展示 =====
+        const imgEl = document.getElementById('postcardImage');
+        const canvasEl = document.getElementById('postcardCanvas');
+        const watermarkEl = document.getElementById('postcardWatermark');
+
+        function showImage() {
+            if (generatedImageUrl) {
+                imgEl.src = generatedImageUrl;
+                imgEl.style.display = 'block';
+                canvasEl.style.display = 'none';
+                watermarkEl.style.display = 'none';
+                imgEl.onerror = function() {
+                    drawFallbackCanvas();
+                };
+            } else {
+                drawFallbackCanvas();
+            }
+        }
+
+        function drawFallbackCanvas() {
+            imgEl.style.display = 'none';
+            canvasEl.style.display = 'block';
+            watermarkEl.style.display = 'none';
+            const ctx = canvasEl.getContext('2d');
+            const w = canvasEl.width;
+            const h = canvasEl.height;
+            const seed = Date.now() % 100000;
+
+            // 根据心情的颜色
+            const moodColors = {
+                soft: { base: '#f5f0e8', accent1: '#d4c9a8', accent2: '#b0a882', accent3: '#c4b896' },
+                electronic: { base: '#faf5f0', accent1: '#d4a8a0', accent2: '#c4786a', accent3: '#e8c8c0' },
+                classical: { base: '#f8f3ec', accent1: '#c4a888', accent2: '#a08068', accent3: '#d4c0a8' },
+                dream: { base: '#f0f2f5', accent1: '#a8b8c8', accent2: '#6a8aaa', accent3: '#c0c8d8' }
+            };
+            const c = moodColors[selectedMood] || moodColors.soft;
+
+            // 背景
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, c.base);
+            grad.addColorStop(0.5, c.accent3 + '22');
+            grad.addColorStop(1, c.base);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // 水彩纹理
+            for (let i = 0; i < 40; i++) {
+                const x = ((seed + i * 137) % w);
+                const y = ((seed + i * 251) % h);
+                const r = 10 + ((seed + i * 73) % 60);
+                const alpha = 0.02 + ((seed + i * 47) % 8) / 100;
+                ctx.fillStyle = c.accent1 + Math.floor(alpha * 255).toString(16).padStart(2, '0');
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 光斑
+            for (let i = 0; i < 8; i++) {
+                const x = ((seed + i * 193) % w);
+                const y = ((seed + i * 317) % h);
+                const r = 20 + ((seed + i * 89) % 50);
+                const alpha = 0.05 + ((seed + i * 61) % 10) / 100;
+                const spotGrad = ctx.createRadialGradient(x, y, 0, x, y, r);
+                spotGrad.addColorStop(0, c.accent2 + Math.floor(alpha * 255).toString(16).padStart(2, '0'));
+                spotGrad.addColorStop(1, 'transparent');
+                ctx.fillStyle = spotGrad;
+                ctx.fillRect(x - r, y - r, r * 2, r * 2);
+            }
+
+            // 印章
+            const stampX = w - 50;
+            const stampY = 30;
+            ctx.save();
+            ctx.fillStyle = c.accent2;
+            ctx.globalAlpha = 0.7;
+            ctx.font = 'bold 32px "Ma Shan Zheng", "ZCOOL XiaoWei", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(moodData.stamp, stampX, stampY + 10);
+            ctx.restore();
+
+            // 文字
+            ctx.fillStyle = c.accent2 + '99';
+            ctx.font = 'italic 18px "Fraunces", ui-serif, serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(moodData.words, w / 2, h - 30);
+        }
+
+        showImage();
+
+        // ===== 波形图生成 =====
+        const waveformBars = document.getElementById('waveformBars');
+        waveformBars.innerHTML = '';
+        for (let i = 0; i < 40; i++) {
+            const bar = document.createElement('span');
+            bar.className = 'bar';
+            const h = 8 + Math.sin(i * 0.4) * 14 + Math.random() * 10;
+            bar.style.height = h + 'px';
+            bar.style.animationDelay = (i * 0.04) + 's';
+            waveformBars.appendChild(bar);
+        }
+
+        // ===== 音乐播放 (Web Audio API) =====
+        let audioCtx = null;
+        let isPlaying = false;
+        let currentNoteIndex = 0;
+        let noteInterval = null;
+        let masterGain = null;
+        let volume = 0.6;
+
+        const notes = (moodData.notes || defaultWuxing.soft.notes).map(n => noteFreq[n] || 440);
+        const tempo = moodData.tempo || 72;
+        const noteDuration = 60000 / tempo; // ms per beat
+
+        function createAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = volume;
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playNote(freq) {
+            if (!audioCtx || !masterGain) return;
+            const osc = audioCtx.createOscillator();
+            const env = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            env.gain.setValueAtTime(0, audioCtx.currentTime);
+            env.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 0.05);
+            env.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + noteDuration / 1000 * 0.7);
+            env.gain.linearRampToValueAtTime(0, audioCtx.currentTime + noteDuration / 1000);
+            osc.connect(env);
+            env.connect(masterGain);
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + noteDuration / 1000 + 0.1);
+        }
+
+        function playMelody() {
+            if (!isPlaying) return;
+            const noteIndex = currentNoteIndex % notes.length;
+            playNote(notes[noteIndex]);
+
+            // 偶尔添加和声
+            if (Math.random() < 0.3) {
+                const harmonicIdx = (noteIndex + 2) % notes.length;
+                setTimeout(() => playNote(notes[harmonicIdx] * 0.5), noteDuration * 0.15);
+            }
+
+            currentNoteIndex++;
+            noteInterval = setTimeout(playMelody, noteDuration);
+        }
+
+        function togglePlay() {
+            createAudioContext();
+            const trackPlay = document.getElementById('trackPlay');
+            if (isPlaying) {
+                isPlaying = false;
+                trackPlay.classList.remove('is-playing');
+                clearTimeout(noteInterval);
+                trackPlay.querySelector('.icon-pause').style.display = 'none';
+                trackPlay.querySelector('.icon-play').style.display = 'block';
+            } else {
+                isPlaying = true;
+                trackPlay.classList.add('is-playing');
+                currentNoteIndex = 0;
+                trackPlay.querySelector('.icon-pause').style.display = 'block';
+                trackPlay.querySelector('.icon-play').style.display = 'none';
+                playMelody();
+            }
+        }
+
+        document.getElementById('trackPlay').addEventListener('click', togglePlay);
+
+        // ===== 音量控制 =====
+        const volumeFill = document.getElementById('volumeFill');
+        const volumeKnob = document.getElementById('volumeKnob');
+        const volumeLabel = document.getElementById('volumeLabel');
+        const volumeTrack = document.getElementById('volumeTrack');
+
+        function setVolume(val) {
+            volume = Math.max(0, Math.min(1, val));
+            if (masterGain) masterGain.gain.value = volume;
+            const pct = Math.round(volume * 100);
+            volumeFill.style.width = pct + '%';
+            volumeKnob.style.left = pct + '%';
+            volumeLabel.textContent = pct + '%';
+            localStorage.setItem('volume', volume);
+        }
+
+        // 恢复音量
+        const savedVol = parseFloat(localStorage.getItem('volume'));
+        if (!isNaN(savedVol)) setVolume(savedVol);
+
+        volumeTrack.addEventListener('click', function(e) {
+            const rect = volumeTrack.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            setVolume(x / rect.width);
+        });
+
+        let dragging = false;
+        volumeKnob.addEventListener('mousedown', () => { dragging = true; });
+        document.addEventListener('mousemove', function(e) {
+            if (!dragging) return;
+            const rect = volumeTrack.getBoundingClientRect();
+            const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+            setVolume(x / rect.width);
+        });
+        document.addEventListener('mouseup', () => { dragging = false; });
+
+        volumeKnob.addEventListener('touchstart', (e) => {
+            dragging = true;
+            e.preventDefault();
+        });
+        document.addEventListener('touchmove', function(e) {
+            if (!dragging) return;
+            const rect = volumeTrack.getBoundingClientRect();
+            const x = Math.max(0, Math.min(rect.width, e.touches[0].clientX - rect.left));
+            setVolume(x / rect.width);
+        });
+        document.addEventListener('touchend', () => { dragging = false; });
+
+        // ===== 保存明信片 =====
+        document.getElementById('savePostcard').addEventListener('click', async function() {
+            const exportCanvas = document.getElementById('exportCanvas');
+            const ctx = exportCanvas.getContext('2d');
+            const w = 720;
+            const h = 960;
+
+            // 背景色
+            ctx.fillStyle = '#fbfaf9';
+            ctx.fillRect(0, 0, w, h);
+
+            // 绘制插画区域
+            const imgW = 640;
+            const imgH = 440;
+            const imgX = 40;
+            const imgY = 60;
+            const radius = 24;
+
+            // 圆角卡片背景
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(imgX + radius, imgY);
+            ctx.lineTo(imgX + imgW - radius, imgY);
+            ctx.quadraticCurveTo(imgX + imgW, imgY, imgX + imgW, imgY + radius);
+            ctx.lineTo(imgX + imgW, imgY + imgH - radius);
+            ctx.quadraticCurveTo(imgX + imgW, imgY + imgH, imgX + imgW - radius, imgY + imgH);
+            ctx.lineTo(imgX + radius, imgY + imgH);
+            ctx.quadraticCurveTo(imgX, imgY + imgH, imgX, imgY + imgH - radius);
+            ctx.lineTo(imgX, imgY + radius);
+            ctx.quadraticCurveTo(imgX, imgY, imgX + radius, imgY);
+            ctx.closePath();
+            ctx.clip();
+
+            // 背景渐变
+            const bgGrad = ctx.createLinearGradient(0, imgY, 0, imgY + imgH);
+            bgGrad.addColorStop(0, '#fbfaf9');
+            bgGrad.addColorStop(0.5, '#eae6db');
+            bgGrad.addColorStop(1, '#fbfaf9');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(imgX, imgY, imgW, imgH);
+
+            // 尝试绘制 AI 生成的图片
+            if (generatedImageUrl && imgEl.complete && imgEl.naturalWidth > 0) {
+                try {
+                    ctx.drawImage(imgEl, imgX, imgY, imgW, imgH);
+                } catch (e) {
+                    // 跨域问题，跳过
+                }
+            }
+
+            ctx.restore();
+
+            // 印章
+            ctx.save();
+            ctx.fillStyle = moodData.color;
+            ctx.globalAlpha = 0.85;
+            ctx.font = 'bold 48px "Ma Shan Zheng", "ZCOOL XiaoWei", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(moodData.stamp, w - 70, imgY + 50);
+            ctx.restore();
+
+            // 标题
+            ctx.fillStyle = '#3b352b';
+            ctx.font = '500 36px "Fraunces", ui-serif, serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('AI 音乐明信片', w / 2, imgY + imgH + 80);
+
+            // 短语
+            ctx.fillStyle = '#574d42';
+            ctx.font = 'italic 28px "Fraunces", ui-serif, serif';
+            ctx.fillText(moodData.words, w / 2, imgY + imgH + 140);
+
+            // 用户文字
+            if (userText) {
+                ctx.fillStyle = '#978365';
+                ctx.font = '20px "ZCOOL XiaoWei", "Ma Shan Zheng", serif';
+                const maxW = 560;
+                let line = '';
+                let lineY = imgY + imgH + 200;
+                for (let i = 0; i < userText.length; i++) {
+                    const testLine = line + userText[i];
+                    if (ctx.measureText(testLine).width > maxW && line.length > 0) {
+                        ctx.fillText(line, w / 2, lineY);
+                        line = userText[i];
+                        lineY += 32;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                if (line) ctx.fillText(line, w / 2, lineY);
+                lineY += 50;
+
+                // 音乐信息
+                ctx.fillStyle = '#3b352b';
+                ctx.font = '500 24px "Fraunces", ui-serif, serif';
+                ctx.fillText(moodData.name, w / 2, lineY);
+                lineY += 36;
+                ctx.fillStyle = '#978365';
+                ctx.font = '18px "ZCOOL XiaoWei", "Ma Shan Zheng", serif';
+                ctx.fillText(moodData.desc, w / 2, lineY);
+                lineY += 36;
+                ctx.font = '16px "ZCOOL XiaoWei", "Ma Shan Zheng", serif';
+                ctx.fillText(moodData.knowledge, w / 2, lineY);
+            } else {
+                ctx.fillStyle = '#3b352b';
+                ctx.font = '500 24px "Fraunces", ui-serif, serif';
+                ctx.fillText(moodData.name, w / 2, imgY + imgH + 200);
+                ctx.fillStyle = '#978365';
+                ctx.font = '18px "ZCOOL XiaoWei", "Ma Shan Zheng", serif';
+                ctx.fillText(moodData.desc, w / 2, imgY + imgH + 236);
+            }
+
+            // 日期
+            const dateStr = now.getFullYear() + '.' + (now.getMonth()+1) + '.' + now.getDate();
+            ctx.fillStyle = '#978365';
+            ctx.font = '16px "Fraunces", ui-serif, serif';
+            ctx.fillText(dateStr, w / 2, h - 40);
+
+            // 下载
+            exportCanvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                const ts = now.getFullYear() +
+                    String(now.getMonth()+1).padStart(2,'0') +
+                    String(now.getDate()).padStart(2,'0') + '_' +
+                    String(now.getHours()).padStart(2,'0') + String(now.getMinutes()).padStart(2,'0');
+                a.download = '音乐明信片_' + ts + '.png';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 'image/png');
+        });
+
+        // ===== 分享 =====
+        document.getElementById('sharePostcard').addEventListener('click', async function() {
+            const shareText = 'AI 音乐明信片 · ' + moodData.name + ' · ' + moodData.words + '\n\n—— ' + (userText || '此刻的心情，寄给未来');
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: 'AI 音乐明信片', text: shareText });
+                } catch (e) {
+                    // 用户取消
+                }
+            } else {
+                try {
+                    await navigator.clipboard.writeText(shareText);
+                    alert('已复制分享文案到剪贴板');
+                } catch (e) {
+                    prompt('复制以下文案分享给朋友:', shareText);
+                }
+            }
+        });
+
+        // ===== 导航 =====
+        document.getElementById('back-create').addEventListener('click', function() {
+            window.location.href = 'create.html';
+        });
+        document.getElementById('new-postcard').addEventListener('click', function() {
+            window.location.href = 'create.html';
+        });
+
+        // ===== 页面离开时清理 =====
+        window.addEventListener('beforeunload', function() {
+            if (isPlaying) {
+                clearTimeout(noteInterval);
+            }
+            if (audioCtx) {
+                audioCtx.close();
+            }
+        });
+    })();
+    </script>
 
     <style>
-      .play-btn { transition: transform 0.2s ease; }
-      .play-btn:hover { transform: scale(1.05); }
-      .postcard-cover { background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 50%, var(--primary) 100%); }
-      .grain::before { content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 2px,rgba(255,255,255,.03) 2px,rgba(255,255,255,.03) 4px);pointer-events:none; }
+      /* ===== Result Page — Golden Time warm editorial ===== */
+      .page-shell {
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 16px 20px 40px;
+        z-index: 10;
+        animation: pageFadeIn 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+      }
+
+      /* ---- Top Navigation Bar ---- */
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 48px;
+        margin-bottom: 20px;
+      }
+      .nav-back {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        border-radius: 9999px;
+        color: var(--foreground);
+        cursor: pointer;
+        transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+      }
+      .nav-back:hover { background: var(--muted); transform: translateX(-2px); }
+      .nav-back:active { transform: scale(0.94); }
+      .nav-back svg { width: 22px; height: 22px; }
+      .nav-title {
+        flex: 1;
+        text-align: center;
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 1rem;
+        letter-spacing: 0.06em;
+        color: var(--foreground);
+      }
+      .nav-spacer { width: 40px; }
+
+      /* ---- Main Postcard Card ---- */
+      .postcard-card {
+        position: relative;
+        border-radius: var(--radius);
+        padding: 24px;
+        min-height: 280px;
+        overflow: hidden;
+        background: linear-gradient(165deg, var(--background) 0%, color-mix(in srgb, var(--chart-3) 22%, var(--background)) 70%, color-mix(in srgb, var(--chart-3) 38%, var(--background)) 100%);
+        border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+        box-shadow: 0 18px 48px color-mix(in srgb, var(--foreground) 10%, transparent);
+        animation: postcardFloat 7s ease-in-out infinite;
+      }
+      .postcard-illustration {
+        position: relative;
+        width: 100%;
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        overflow: hidden;
+        background: color-mix(in srgb, var(--muted) 40%, transparent);
+      }
+      .postcard-img {
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+        object-fit: cover;
+        display: block;
+      }
+      .postcard-canvas {
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+        display: block;
+      }
+      .postcard-watermark {
+        font-family: 'ZCOOL XiaoWei', 'Ma Shan Zheng', serif;
+        font-size: 2.4rem;
+        letter-spacing: 0.4em;
+        color: color-mix(in srgb, var(--muted-foreground) 22%, transparent);
+        opacity: 0.5;
+      }
+      .postcard-badge {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--chart-5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--chart-5) 40%, transparent);
+        animation: badgeStamp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        animation-delay: 0.35s;
+        z-index: 4;
+      }
+      .badge-char {
+        font-family: 'Ma Shan Zheng', 'ZCOOL XiaoWei', cursive;
+        font-size: 1.5rem;
+        line-height: 1;
+        color: var(--primary-foreground);
+      }
+      .postcard-foot {
+        margin-top: 12px;
+        text-align: center;
+      }
+      .postcard-phrase {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.1rem;
+        letter-spacing: 0.08em;
+        color: var(--accent-foreground);
+      }
+
+      /* ---- Message Section ---- */
+      .message-section {
+        margin-top: 22px;
+        text-align: center;
+      }
+      .message-lead {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        color: var(--muted-foreground);
+        margin-bottom: 14px;
+        line-height: 1.6;
+      }
+      .tag-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 16px;
+        border-radius: 9999px;
+        font-size: 0.8rem;
+        font-family: var(--font-sans);
+        letter-spacing: 0.04em;
+        line-height: 1;
+      }
+      .tag-date {
+        border: 1px dashed color-mix(in srgb, var(--muted-foreground) 55%, transparent);
+        color: var(--muted-foreground);
+        background: transparent;
+        font-variant-numeric: tabular-nums;
+      }
+      .tag-filled {
+        background: var(--muted);
+        color: var(--accent-foreground);
+        font-family: 'ZCOOL XiaoWei', 'Ma Shan Zheng', serif;
+      }
+
+      /* ---- Audio Waveform ---- */
+      .waveform-card {
+        margin-top: 22px;
+        border-radius: 16px; /* 与创建页 textarea / chip 一致（rounded-2xl） */
+        padding: 22px 18px;
+        background: color-mix(in srgb, var(--muted) 45%, var(--background));
+        border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      }
+      .waveform-bars {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        height: 44px;
+      }
+      .waveform-bars .bar {
+        display: block;
+        width: 3px;
+        border-radius: 9999px;
+        background: color-mix(in srgb, var(--muted-foreground) 70%, transparent);
+        animation: barPulse 1.6s ease-in-out infinite;
+        transform-origin: center;
+      }
+      .waveform-bars .bar:nth-child(2n) { animation-delay: 0.15s; }
+      .waveform-bars .bar:nth-child(3n) { animation-delay: 0.3s; }
+      .waveform-bars .bar:nth-child(5n) { animation-delay: 0.45s; }
+      .waveform-bars .bar:nth-child(7n) { animation-delay: 0.6s; }
+
+      /* ---- Music Track Detail Card ---- */
+      .track-card {
+        margin-top: 18px;
+        border-radius: 16px; /* 与创建页一致 */
+        padding: 22px 20px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 30px color-mix(in srgb, var(--foreground) 6%, transparent);
+      }
+      .track-head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .track-play {
+        flex-shrink: 0;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: none;
+        background: var(--foreground);
+        color: var(--primary-foreground);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        box-shadow: 0 8px 20px color-mix(in srgb, var(--foreground) 22%, transparent);
+      }
+      .track-play:hover { transform: scale(1.06); }
+      .track-play:active { transform: scale(0.95); }
+      .track-play svg { width: 22px; height: 22px; }
+      .track-info { flex: 1; min-width: 0; }
+      .track-title {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: var(--foreground);
+        letter-spacing: 0.04em;
+      }
+      .track-subtitle {
+        margin-top: 4px;
+        font-family: 'ZCOOL XiaoWei', 'Ma Shan Zheng', serif;
+        font-size: 0.85rem;
+        color: var(--muted-foreground);
+        letter-spacing: 0.05em;
+      }
+      .volume-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .volume-icon {
+        width: 20px;
+        height: 20px;
+        color: var(--muted-foreground);
+        flex-shrink: 0;
+      }
+      .volume-track {
+        position: relative;
+        flex: 1;
+        height: 4px;
+        border-radius: 9999px;
+        background: var(--muted);
+        cursor: pointer;
+      }
+      .volume-fill {
+        width: 60%;
+        height: 100%;
+        border-radius: 9999px;
+        background: var(--foreground);
+        pointer-events: none;
+      }
+      .volume-knob {
+        position: absolute;
+        top: 50%;
+        left: 60%;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--foreground);
+        transform: translate(-50%, -50%);
+        box-shadow: 0 2px 6px color-mix(in srgb, var(--foreground) 30%, transparent);
+        cursor: pointer;
+        pointer-events: auto;
+      }
+      .volume-label {
+        flex-shrink: 0;
+        font-family: var(--font-sans);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.78rem;
+        color: var(--muted-foreground);
+        min-width: 34px;
+        text-align: right;
+      }
+      .track-desc {
+        margin-top: 18px;
+        font-family: 'ZCOOL XiaoWei', 'Ma Shan Zheng', serif;
+        font-size: 0.85rem;
+        line-height: 1.85;
+        letter-spacing: 0.04em;
+        color: var(--accent-foreground);
+      }
+
+      /* ---- Action Buttons ---- */
+      .actions {
+        margin-top: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .btn-primary {
+        width: 100%;
+        height: 56px; /* h-14，与创建页一致 */
+        padding: 0 24px;
+        border-radius: 9999px; /* rounded-full 胶囊形，与创建页一致 */
+        border: none;
+        background: var(--primary);
+        color: var(--primary-foreground);
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 1rem;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+        box-shadow: 0 10px 24px color-mix(in srgb, var(--primary) 20%, transparent);
+      }
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        opacity: 0.9;
+        box-shadow: 0 14px 32px color-mix(in srgb, var(--primary) 28%, transparent);
+      }
+      .btn-primary:active { transform: translateY(0) scale(0.99); }
+      .btn-row {
+        display: flex;
+        gap: 12px;
+      }
+      .btn-secondary {
+        flex: 1;
+        height: 48px;
+        padding: 0 16px;
+        border-radius: 9999px; /* 同样使用胶囊形，风格统一 */
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--accent-foreground);
+        font-family: var(--font-sans);
+        font-weight: 400;
+        font-size: 0.9rem;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+      }
+      .btn-secondary:hover {
+        background: var(--muted);
+        border-color: color-mix(in srgb, var(--muted-foreground) 40%, transparent);
+        color: var(--foreground);
+        transform: translateY(-1px);
+      }
+      .btn-secondary:active { transform: scale(0.98); }
+
+      /* ---- Animations ---- */
+      @keyframes pageFadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes postcardFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+      }
+      @keyframes badgeStamp {
+        0% { opacity: 0; transform: rotate(-12deg) scale(1.8); }
+        60% { opacity: 1; transform: rotate(-2deg) scale(0.94); }
+        100% { opacity: 1; transform: rotate(0deg) scale(1); }
+      }
+      @keyframes barPulse {
+        0%, 100% { transform: scaleY(1); opacity: 0.7; }
+        50% { transform: scaleY(1.4); opacity: 1; }
+      }
+
+      /* ---- Reduced motion ---- */
+      @media (prefers-reduced-motion: reduce) {
+        .page-shell, .postcard-card, .postcard-badge, .waveform-bars .bar {
+          animation: none !important;
+        }
+        .nav-back, .track-play, .btn-primary, .btn-secondary {
+          transition: none !important;
+        }
+      }
     </style>
 </body>
 </html>

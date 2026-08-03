@@ -17,39 +17,45 @@
   },
   "operatingMode": "library-bound",
   "renderBlockingErrorCount": 0,
-  "softWarningCount": 7,
+  "softWarningCount": 10,
   "renderBlockingErrors": [],
   "errorSignatures": [],
   "softWarnings": [
     "[orchestration-summary] runtime-orchestration-summary.json is missing skillProvenance.name/version/version_source. Version provenance will be reported as observed_unknown by external evaluators.",
     "[repair-ledger] validationRepairLedger[0].repairActions[0].preEditFileHashes[] is missing (legacy optional evidence)",
     "[repair-ledger] validationRepairLedger[0].repairActions[0].postEditFileHashes[] is missing (legacy optional evidence)",
-    "[mobile-bottom-overlay] pages/result.html: bottom fixed/absolute CTA or navigation found. Ensure it has safe-area spacing and does not cover content. Evidence: class=\"absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-primary/60 to-transparent\"",
-    "[library-bound-css] create.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.mood-chip, .selected, .btn-primary). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
+    "[repair-ledger] validationRepairLedger[1].repairActions[0].preEditFileHashes[] is missing (legacy optional evidence)",
+    "[repair-ledger] validationRepairLedger[1].repairActions[0].postEditFileHashes[] is missing (legacy optional evidence)",
+    "[repair-ledger] validationRepairLedger[1].repairActions[1].preEditFileHashes[] is missing (legacy optional evidence)",
+    "[repair-ledger] validationRepairLedger[1].repairActions[1].postEditFileHashes[] is missing (legacy optional evidence)",
+    "[library-bound-css] create.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.mood-chip, .selected, .mood-dot, .mood-dot-soft, .mood-dot-electronic, .mood-dot-classical, .mood-dot-dream, .btn-primary). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
     "[library-bound-css] generating.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.gen-waveform, .gen-bar, .gen-particle, .gen-dot). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
-    "[library-bound-css] result.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.play-btn, .postcard-cover). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead."
+    "[library-bound-css] result.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.page-shell, .nav-bar, .nav-back, .nav-title, .nav-spacer, .postcard-card, .postcard-illustration, .postcard-watermark). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead."
   ],
   "repairPlanHints": [],
   "repairActionTable": [],
   "errorCount": 0,
-  "warningCount": 7,
+  "warningCount": 10,
   "errors": [],
   "warnings": [
     "[orchestration-summary] runtime-orchestration-summary.json is missing skillProvenance.name/version/version_source. Version provenance will be reported as observed_unknown by external evaluators.",
     "[repair-ledger] validationRepairLedger[0].repairActions[0].preEditFileHashes[] is missing (legacy optional evidence)",
     "[repair-ledger] validationRepairLedger[0].repairActions[0].postEditFileHashes[] is missing (legacy optional evidence)",
-    "[mobile-bottom-overlay] pages/result.html: bottom fixed/absolute CTA or navigation found. Ensure it has safe-area spacing and does not cover content. Evidence: class=\"absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-primary/60 to-transparent\"",
-    "[library-bound-css] create.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.mood-chip, .selected, .btn-primary). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
+    "[repair-ledger] validationRepairLedger[1].repairActions[0].preEditFileHashes[] is missing (legacy optional evidence)",
+    "[repair-ledger] validationRepairLedger[1].repairActions[0].postEditFileHashes[] is missing (legacy optional evidence)",
+    "[repair-ledger] validationRepairLedger[1].repairActions[1].preEditFileHashes[] is missing (legacy optional evidence)",
+    "[repair-ledger] validationRepairLedger[1].repairActions[1].postEditFileHashes[] is missing (legacy optional evidence)",
+    "[library-bound-css] create.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.mood-chip, .selected, .mood-dot, .mood-dot-soft, .mood-dot-electronic, .mood-dot-classical, .mood-dot-dream, .btn-primary). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
     "[library-bound-css] generating.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.gen-waveform, .gen-bar, .gen-particle, .gen-dot). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
-    "[library-bound-css] result.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.play-btn, .postcard-cover). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead."
+    "[library-bound-css] result.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.page-shell, .nav-bar, .nav-back, .nav-title, .nav-spacer, .postcard-card, .postcard-illustration, .postcard-watermark). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead."
   ],
   "validationRunDisciplineStatus": {
-    "declared": false,
+    "declared": true,
     "restoreMode": false,
-    "maxFullValidationRuns": null,
-    "validationHistoryCount": 2,
-    "repairLedgerCount": 1,
-    "softWarningsTriggerRepair": null,
+    "maxFullValidationRuns": 5,
+    "validationHistoryCount": 4,
+    "repairLedgerCount": 2,
+    "softWarningsTriggerRepair": false,
     "terminalState": null,
     "nextAction": null,
     "violations": [],
@@ -80,7 +86,7 @@
       "reason": "runtime-orchestration-summary.json missing skillProvenance; used skill-release-manifest.json"
     },
     "renderBlockingErrorCount": 0,
-    "softWarningCount": 7,
+    "softWarningCount": 10,
     "renderBlockingErrors": [],
     "repairActionTable": [],
     "nextCheck": {
@@ -97,15 +103,15 @@
     ]
   },
   "projectFileHashes": {
-    "ai-music-postcard.design": "bebeff76029254ea99448b241a156b21e353ea5022491d9376e17e15c36375ae",
+    "ai-music-postcard.design": "80e0395dbe745d888b5da4b570d2104b257a4187d2cf7089052e0b66f97eebff",
     "colors_and_type.css": "98913957ca84b0e2e133a54bc8272da3281a8cf87b99e6a75d8be80f59137b54",
-    "runtime-orchestration-summary.json": "45ec27c892a7afc97030a29b851e407a9c943c9c336ad8848bb706d79a649d44",
-    "pages/create.html": "cc8985e903c599e161d4f8258182303eba2333007b29f56518e595e346116638",
-    "pages/generating.html": "9d37c671d546555ea05ec22c4b425c49d6afc7f1075353f1f3e7d436c7321efe",
-    "pages/result.html": "e3e3dec1e981624e309fc49c5a2bf7353ca1df5b3a98ee5d7cd328f9270f0260"
+    "runtime-orchestration-summary.json": "c0e3fa28dfe0ae631ccd7634591f1676f2c3be5ac9f83f97ffb96eb32c153723",
+    "pages/create.html": "77bc2ce56165c54ab449ae2abee5ee5457147a54633a9bbeae7d7c66e3fd9496",
+    "pages/generating.html": "6ed16519a1755d3d111e2024414ec42ead63cdd97259e293cffbc4bee053e011",
+    "pages/result.html": "18fde497ee645210acf0fc6611890b29ceeb18e4989a71ce47a65cbea3c38f0c"
   },
   "designDir": "d:\\cope2\\musiccard\\ai-music-postcard",
   "expectedPages": null,
   "requireInteractions": null,
-  "checkedAt": "2026-08-02T14:30:39.457Z"
+  "checkedAt": "2026-08-03T08:47:41.169Z"
 }
