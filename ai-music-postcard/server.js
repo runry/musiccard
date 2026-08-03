@@ -66,27 +66,8 @@ function getImagePrompt(mood) {
     return watercolorBase + ', ' + (moodVariants[mood] || moodVariants.calm) + prohibitions;
 }
 
-// 五音疗法数据
-const wuxingData = {
-    soft: { name: '宫音·土', stamp: '宫', color: '#D4A843', words: '厚德载物，心神安宁', desc: '温厚安和·五音疗愈', knowledge: '宫音通脾，传统认为有助于健脾安神、稳定思绪，对应土行，入脾脏' },
-    electronic: { name: '徵音·火', stamp: '徵', color: '#C44536', words: '喜气洋洋，心神舒畅', desc: '热烈欢快·五音疗愈', knowledge: '徵音通心，传统认为有助于提振精神、舒畅情志，对应火行，入心脏' },
-    classical: { name: '商音·金', stamp: '商', color: '#C4956A', words: '往事如烟，温暖长存', desc: '清远悠长·五音疗愈', knowledge: '商音通肺，传统认为有助于调理气息、收敛心神，对应金行，入肺脏' },
-    dream: { name: '羽音·水', stamp: '羽', color: '#3D5A80', words: '静水流深，安神定志', desc: '沉静幽深·五音疗愈', knowledge: '羽音通肾，传统认为有助于宁心安神、滋养肾水，对应水行，入肾脏' }
-};
-
-// 五音对应的音符频率 (用于音乐生成)
-const wuxingNotes = {
-    soft: { notes: ['C4', 'D4', 'E4', 'G4', 'A4'], tempo: 72 },
-    electronic: { notes: ['G4', 'A4', 'B4', 'D5', 'E5'], tempo: 120 },
-    classical: { notes: ['D4', 'E4', 'G4', 'A4', 'C5'], tempo: 80 },
-    dream: { notes: ['A3', 'C4', 'D4', 'E4', 'G4'], tempo: 60 }
-};
-
-// 音符频率映射
-const noteFreq = {
-    'A3': 220, 'C4': 261.63, 'D4': 293.66, 'E4': 329.63,
-    'G4': 392, 'A4': 440, 'B4': 493.88, 'C5': 523.25, 'D5': 587.33, 'E5': 659.25
-};
+// 五音疗法知识库（基于《黄帝内经》与临床研究）
+const { getMoodInfo, MOOD_TO_WUXING, NOTE_FREQ, WUXING_KNOWLEDGE } = require('./wuxing-knowledge');
 
 // POST /api/generate-image — 调用 Agnes API 生成图片
 // 简易速率限制：同一 IP 两次请求间隔至少 5 秒
@@ -197,31 +178,39 @@ app.post('/api/generate-image', async (req, res) => {
 
 // GET /api/wuxing-data — 获取五音疗法数据
 app.get('/api/wuxing-data', (req, res) => {
+    const moods = Object.entries(MOOD_TO_WUXING).map(([key, val]) => ({
+        key,
+        name: val.name,
+        element: val.name,
+        stamp: val.stamp,
+        color: val.color,
+        words: val.words,
+        desc: val.desc
+    }));
+
     res.json({
-        moods: [
-            { key: 'soft', name: '柔和治愈', element: '宫音·土', stamp: '宫', color: '#D4A843' },
-            { key: 'electronic', name: '电子律动', element: '徵音·火', stamp: '徵', color: '#C44536' },
-            { key: 'classical', name: '古典优雅', element: '商音·金', stamp: '商', color: '#C4956A' },
-            { key: 'dream', name: '梦幻氛围', element: '羽音·水', stamp: '羽', color: '#3D5A80' }
-        ],
-        wuxingData,
-        notes: wuxingNotes,
-        noteFreq
+        moods,
+        theory: {
+            source: WUXING_KNOWLEDGE.theory.source,
+            quote: WUXING_KNOWLEDGE.theory.quote
+        },
+        noteFreq: NOTE_FREQ
     });
 });
 
-// GET /api/mood-info/:mood — 获取特定心情信息
+// GET /api/mood-info/:mood — 获取特定心情的完整五音疗法信息
 app.get('/api/mood-info/:mood', (req, res) => {
     const { mood } = req.params;
-    const info = wuxingData[mood];
+    const info = getMoodInfo(mood);
     if (!info) {
-        return res.status(404).json({ error: '未知的心情类型' });
+        return res.status(404).json({ error: '未知的心情类型', validMoods: Object.keys(MOOD_TO_WUXING) });
     }
-    res.json({
-        ...info,
-        notes: wuxingNotes[mood]?.notes || [],
-        tempo: wuxingNotes[mood]?.tempo || 72
-    });
+    res.json(info);
+});
+
+// GET /api/wuxing-knowledge — 获取完整五音疗法知识体系
+app.get('/api/wuxing-knowledge', (req, res) => {
+    res.json(WUXING_KNOWLEDGE);
 });
 
 // 启动服务器
