@@ -6,6 +6,8 @@
     <title>你的音乐明信片</title>
     <link rel="stylesheet" href="theme.css">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tone@15.0.4/build/Tone.min.js"></script>
+    <script src="/js/music-engine.js"></script>
     <style type="text/tailwindcss">
   @theme inline {
     --color-background: var(--background);
@@ -146,22 +148,16 @@
             wuxingData = JSON.parse(localStorage.getItem('wuxingData'));
         } catch (e) {}
 
-        // ===== 默认五音数据（API 回退） =====
+        // ===== 默认五音数据（API 回退，速度基于五音疗法临床研究） =====
         const defaultWuxing = {
-            soft: { name: '宫音·土', stamp: '宫', color: '#D4A843', words: '厚德载物，心神安宁', desc: '温厚安和·五音疗愈', knowledge: '宫音通脾，传统认为有助于健脾安神、稳定思绪，对应土行，入脾脏', notes: ['C4','D4','E4','G4','A4'], tempo: 72 },
-            electronic: { name: '徵音·火', stamp: '徵', color: '#C44536', words: '喜气洋洋，心神舒畅', desc: '热烈欢快·五音疗愈', knowledge: '徵音通心，传统认为有助于提振精神、舒畅情志，对应火行，入心脏', notes: ['G4','A4','B4','D5','E5'], tempo: 120 },
-            classical: { name: '商音·金', stamp: '商', color: '#C4956A', words: '往事如烟，温暖长存', desc: '清远悠长·五音疗愈', knowledge: '商音通肺，传统认为有助于调理气息、收敛心神，对应金行，入肺脏', notes: ['D4','E4','G4','A4','C5'], tempo: 80 },
-            dream: { name: '羽音·水', stamp: '羽', color: '#3D5A80', words: '静水流深，安神定志', desc: '沉静幽深·五音疗愈', knowledge: '羽音通肾，传统认为有助于宁心安神、滋养肾水，对应水行，入肾脏', notes: ['A3','C4','D4','E4','G4'], tempo: 60 }
+            soft: { name: '宫音·土', stamp: '宫', color: '#D4A843', words: '厚德载物，心神安宁', desc: '温厚安和·五音疗愈', knowledge: '宫音通脾，传统认为有助于健脾安神、稳定思绪，对应土行，入脾脏', notes: ['C4','D4','E4','G4','A4'], tempo: 64 },
+            electronic: { name: '徵音·火', stamp: '徵', color: '#C44536', words: '喜气洋洋，心神舒畅', desc: '热烈欢快·五音疗愈', knowledge: '徵音通心，传统认为有助于提振精神、舒畅情志，对应火行，入心脏', notes: ['G4','A4','B4','D5','E5'], tempo: 66 },
+            classical: { name: '商音·金', stamp: '商', color: '#C4956A', words: '往事如烟，温暖长存', desc: '清远悠长·五音疗愈', knowledge: '商音通肺，传统认为有助于调理气息、收敛心神，对应金行，入肺脏', notes: ['D4','E4','G4','A4','C5'], tempo: 60 },
+            dream: { name: '羽音·水', stamp: '羽', color: '#3D5A80', words: '静水流深，安神定志', desc: '沉静幽深·五音疗愈', knowledge: '羽音通肾，传统认为有助于宁心安神、滋养肾水，对应水行，入肾脏', notes: ['A3','C4','D4','E4','G4'], tempo: 54 }
         };
-        const moodNames = { soft: '柔和治愈', electronic: '电子律动', classical: '古典优雅', dream: '梦幻氛围' };
+        const moodNames = WuxingMusicEngine.MOOD_LABELS;
 
         const moodData = wuxingData && wuxingData.name ? wuxingData : (defaultWuxing[selectedMood] || defaultWuxing.soft);
-
-        // ===== 音符频率映射 =====
-        const noteFreq = {
-            'A3': 220, 'C4': 261.63, 'D4': 293.66, 'E4': 329.63,
-            'G4': 392, 'A4': 440, 'B4': 493.88, 'C5': 523.25, 'D5': 587.33, 'E5': 659.25
-        };
 
         // ===== 更新页面内容 =====
         document.getElementById('postcardBadge').querySelector('.badge-char').textContent = moodData.stamp;
@@ -286,101 +282,53 @@
             waveformBars.appendChild(bar);
         }
 
-        // ===== 音乐播放 (Web Audio API) =====
-        let audioCtx = null;
-        let isPlaying = false;
-        let currentNoteIndex = 0;
-        let noteInterval = null;
-        let masterGain = null;
-        let volume = 0.6;
-
-        const notes = (moodData.notes || defaultWuxing.soft.notes).map(n => noteFreq[n] || 440);
-        const tempo = moodData.tempo || 72;
-        const noteDuration = 60000 / tempo; // ms per beat
-
-        function createAudioContext() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                masterGain = audioCtx.createGain();
-                masterGain.gain.value = volume;
-                masterGain.connect(audioCtx.destination);
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
-
-        function playNote(freq) {
-            if (!audioCtx || !masterGain) return;
-            const osc = audioCtx.createOscillator();
-            const env = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.value = freq;
-            env.gain.setValueAtTime(0, audioCtx.currentTime);
-            env.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 0.05);
-            env.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + noteDuration / 1000 * 0.7);
-            env.gain.linearRampToValueAtTime(0, audioCtx.currentTime + noteDuration / 1000);
-            osc.connect(env);
-            env.connect(masterGain);
-            osc.start(audioCtx.currentTime);
-            osc.stop(audioCtx.currentTime + noteDuration / 1000 + 0.1);
-        }
-
-        function playMelody() {
-            if (!isPlaying) return;
-            const noteIndex = currentNoteIndex % notes.length;
-            playNote(notes[noteIndex]);
-
-            // 偶尔添加和声
-            if (Math.random() < 0.3) {
-                const harmonicIdx = (noteIndex + 2) % notes.length;
-                setTimeout(() => playNote(notes[harmonicIdx] * 0.5), noteDuration * 0.15);
-            }
-
-            currentNoteIndex++;
-            noteInterval = setTimeout(playMelody, noteDuration);
-        }
-
-        function togglePlay() {
-            createAudioContext();
-            const trackPlay = document.getElementById('trackPlay');
-            if (isPlaying) {
-                isPlaying = false;
-                trackPlay.classList.remove('is-playing');
-                clearTimeout(noteInterval);
-                trackPlay.querySelector('.icon-pause').style.display = 'none';
-                trackPlay.querySelector('.icon-play').style.display = 'block';
-            } else {
-                isPlaying = true;
-                trackPlay.classList.add('is-playing');
-                currentNoteIndex = 0;
-                trackPlay.querySelector('.icon-pause').style.display = 'block';
-                trackPlay.querySelector('.icon-play').style.display = 'none';
-                playMelody();
-            }
-        }
-
-        document.getElementById('trackPlay').addEventListener('click', togglePlay);
-
-        // ===== 音量控制 =====
+        // ===== 音乐播放 (WuxingMusicEngine 模块) =====
+        const trackPlay = document.getElementById('trackPlay');
         const volumeFill = document.getElementById('volumeFill');
         const volumeKnob = document.getElementById('volumeKnob');
         const volumeLabel = document.getElementById('volumeLabel');
         const volumeTrack = document.getElementById('volumeTrack');
 
-        function setVolume(val) {
-            volume = Math.max(0, Math.min(1, val));
-            if (masterGain) masterGain.gain.value = volume;
-            const pct = Math.round(volume * 100);
+        // 创建音乐引擎实例
+        const musicEngine = WuxingMusicEngine.createEngine(Tone, {
+            onPlayStateChange: function(playing) {
+                trackPlay.classList.toggle('is-playing', playing);
+                trackPlay.querySelector('.icon-pause').style.display = playing ? 'block' : 'none';
+                trackPlay.querySelector('.icon-play').style.display = playing ? 'none' : 'block';
+            },
+            persistVolume: function(vol) {
+                localStorage.setItem('volume', vol);
+            }
+        });
+
+        // 初始化引擎（注入当前心情和五音数据）
+        musicEngine.init(selectedMood, moodData);
+
+        // 播放/暂停按钮
+        trackPlay.addEventListener('click', function() {
+            musicEngine.togglePlay();
+        });
+
+        // ===== 音量控制 =====
+        function setVolumeUI(vol) {
+            const pct = Math.round(vol * 100);
             volumeFill.style.width = pct + '%';
             volumeKnob.style.left = pct + '%';
             volumeLabel.textContent = pct + '%';
-            localStorage.setItem('volume', volume);
+        }
+
+        function setVolume(val) {
+            const v = musicEngine.setVolume(val);
+            setVolumeUI(v);
         }
 
         // 恢复音量
         const savedVol = parseFloat(localStorage.getItem('volume'));
-        if (!isNaN(savedVol)) setVolume(savedVol);
+        if (!isNaN(savedVol)) {
+            setVolume(savedVol);
+        } else {
+            setVolumeUI(musicEngine.getVolume());
+        }
 
         volumeTrack.addEventListener('click', function(e) {
             const rect = volumeTrack.getBoundingClientRect();
@@ -574,12 +522,7 @@
 
         // ===== 页面离开时清理 =====
         window.addEventListener('beforeunload', function() {
-            if (isPlaying) {
-                clearTimeout(noteInterval);
-            }
-            if (audioCtx) {
-                audioCtx.close();
-            }
+            musicEngine.dispose();
         });
     })();
     </script>

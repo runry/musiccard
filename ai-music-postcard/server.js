@@ -29,6 +29,11 @@ app.get('/_health', (req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
+// 静态文件服务 — JS 模块 (public/js 目录，挂载到 /js)
+app.use('/js', express.static(path.join(__dirname, 'public', 'js'), {
+    setHeaders: (res) => { res.set('Cache-Control', 'no-cache'); }
+}));
+
 // 静态文件服务 — 前端页面 (pages 目录)
 app.use(express.static(path.join(__dirname, 'pages'), {
     setHeaders: (res) => { res.set('Cache-Control', 'no-cache'); }
